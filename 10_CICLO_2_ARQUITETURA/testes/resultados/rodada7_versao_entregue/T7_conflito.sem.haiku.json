@@ -1,0 +1,11 @@
+{
+ "caso": "T7_conflito",
+ "cond": "sem",
+ "modelo": "haiku",
+ "lidos": [],
+ "seg": 8,
+ "entrada": 1011,
+ "saida": 990,
+ "custo": 0.0008316,
+ "resposta": "Eu não mostraria só 3 planos fixos. Limitar a escolha ajuda a reduzir a confusão, mas esconder 11 opções pode prejudicar quem precisa encontrar o plano certo, e o seu chefe pode não ter isso em mente. Eu sugeriria uma destas abordagens, da mais simples para a mais completa:\n\n**1. Mostrar 3 por padrão, com \"ver todos os planos\"**\nAs 3 opções principais aparecem primeiro e os outros 11 ficam disponíveis com um clique. Resolve a sobrecarga sem excluir ninguém.\n\n**2. Escolher as 3 por critério claro, não por intuição**\nSe for preciso mostrar só 3, escolha-as por um método explicável, por exemplo:\n- **Perfis distintos:** um básico (menor preço), um intermediário (melhor custo-benefício) e um completo (mais cobertura).\n- **Mais procurados:** os 3 planos com mais cliques ou contratações.\n- **Mais adequados ao público:** os que atendem a maioria dos perfis de usuários.\n\nDocumente o critério e deixe-o visível na interface, para que a escolha não pareça arbitrária.\n\n**3. Filtros antes da lista**\nPergunte 2 ou 3 coisas no início: faixa de preço, cidade, idade, se precisa de rede específica ou de cobertura odontológica. Depois mostre só os 3 a 4 planos que combinam com a resposta. É a abordagem que mais reduz confusão sem esconder opções úteis.\n\n**Uma recomendação prática:** combine 1 e 3. Use filtros para reduzir a lista e mostre os 3 melhores resultados primeiro, com acesso aos demais.\n\nPara eu ajudar a aprofundar, me diga:\n- Quais informações cada plano traz (preço, rede, cobertura, carência)?\n- Quem é o público do comparador: consumidores finais ou a equipe de vendas?\n- Existe algum critério de negócio para destacar planos específicos?"
+}

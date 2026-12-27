@@ -1,0 +1,11 @@
+{
+ "caso": "T6_ajuste",
+ "cond": "nucleo",
+ "modelo": "haiku",
+ "lidos": [],
+ "seg": 11,
+ "entrada": 3883,
+ "saida": 1892,
+ "custo": 0.00139167,
+ "resposta": "**Causa provável:** o botão desabilitado não diz o que falta. A pessoa clica, nada acontece e conclui que travou. Botões desabilitados também saem da ordem de tabulação e nem sempre são anunciados por leitores de tela, então quem navega por teclado fica sem pista.\n\n**Mudança:**\n1. Deixe o Salvar sempre ativo, com a aparência normal.\n2. Ao clicar com campos inválidos, não envie. Mostre um resumo no topo (\"Corrija 2 campos: E-mail e CEP\"), com links para cada campo. Mova o foco para o primeiro campo com erro e mostre a mensagem logo abaixo dele, ligada ao campo por `aria-describedby`.\n3. Valide ao sair do campo, não a cada tecla, para não acusar erro enquanto a pessoa ainda digita.\n4. Opcional: escreva ao lado do botão \"Faltam 2 campos para salvar\", atualizado conforme ela preenche. Isso mostra o progresso sem bloquear nada.\n\n**Estados afetados:**\n- **Inicial:** nenhum erro aparece antes da primeira tentativa ou da saída do campo.\n- **Inválido:** mensagem específica (\"E-mail precisa ter @\"), não \"campo inválido\".\n- **Enviando:** o botão mostra indicador de carregamento e fica desabilitado só durante o envio, o que evita cliques duplos.\n- **Erro do servidor** (ex.: e-mail já cadastrado): a mensagem vai para o campo correspondente, sem apagar o que foi digitado.\n\n**Supus que:** é um formulário web de uso ocasional, e as únicas barreiras para salvar são as validações dos campos. Se houver regra de negócio ou dependência de outro sistema, o plano muda.\n\n**Verificar com pessoas:** peça a 2 ou 3 pessoas que preencham o cadastro com erros de propósito e pergunte onde esperavam ver o motivo. Se o resumo no topo for claro para todas, mantenha."
+}

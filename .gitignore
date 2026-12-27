@@ -1,0 +1,5 @@
+# Livros: obras protegidas por direito autoral e arquivos acima do limite do GitHub (100 MB)
+Livros/
+
+__pycache__/
+*.pyc

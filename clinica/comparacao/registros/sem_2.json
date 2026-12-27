@@ -1,0 +1,33 @@
+{
+ "cond": "sem",
+ "usos": [
+  "Write:index.html",
+  "Bash:"
+ ],
+ "seg": 208,
+ "custo": 0.039822090000000004,
+ "saida": 55414,
+ "modelos": [
+  "claude-haiku-5-5"
+ ],
+ "consumo": {
+  "claude-haiku-5-5": {
+   "inputTokens": 4097,
+   "outputTokens": 55441,
+   "cacheReadInputTokens": 79889,
+   "cacheCreationInputTokens": 54465,
+   "webSearchRequests": 0,
+   "costUSD": 0.039822090000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 33704,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 54465,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "turnos": 3,
+ "explicacao": "Criei o mockup em `C:\\Users\\User\\AppData\\Local\\Temp\\claude\\s\\442651864268\\scratchpad\\clin\\sem2\\index.html`. É um arquivo só, com HTML, CSS e JavaScript, sem dependências externas. Para usar, basta abrir no navegador.\n\n**Como navegar:** no topo, escolha \"Entrar como\" entre Gerente, Recepção e Fisioterapeuta. Cada perfil vê apenas o menu e as telas dele. Os dados são compartilhados entre os perfis: se o fisioterapeuta registra uma sessão, ela aparece em \"Conferir assinaturas\" da recepção, e assim por diante.\n\n**Principais decisões de interface:**\n\n- **Uma tela por tarefa, menu curto.** Gerente tem 5 itens, recepção 2 e fisioterapeuta 3, para que cada pessoa encontre o que precisa de imediato.\n- **Status com nome de rotina.** Sessões aparecem como \"Aguardando assinatura\", \"Confirmada\", \"Glosada\", \"Regularizada\", \"Em fechamento\" e \"Paga\", com cores fixas. Isso separa o que já pode ser pago do que ainda está pendente.\n- **Pendências à vista.** A visão geral da gerente mostra assinaturas, glosas, guias vencendo e pacientes sem guia. Na lista de pacientes, a recepção vê as mesmas pendências por paciente.\n- **Fechamento com prévia.** A gerente vê o total por profissional e a lista de sessões incluídas, além das que ficaram de fora e o motivo. Só depois confirma o fechamento, que bloqueia as sessões até o pagamento ser registrado.\n- **Histórico preservado.** Ao cadastrar nova autorização, a anterior vira \"Encerrada\" e continua visível. Glosas guardam o motivo original mesmo após regularizadas.\n- **Fisioterapeuta com tela simples.** O registro de atendimento tem três campos principais e mostra se o paciente tem guia com saldo. O repasse é mostrado apenas para conferência.\n\n**Decisões que tomei sem sua confirmação (fáceis de trocar):**\n\n- Os valores de repasse são fictícios: R$ 35 (Saúde Plus), R$ 32 (Vida Convênios) e R$ 60 (particular). As regras reais da clínica precisam ser informadas.\n- Uma sessão confirmada só entra no fechamento do mês em que foi realizada. Uma glosa regularizada entra no próximo fechamento, mesmo que seja de outro mês.\n- A tela de permissões é apenas ilustrativa; não há login de verdade.\n\n**Limite da verificação:** não consegui abrir o arquivo em um navegador nem rodar uma checagem de sintaxe, porque a ferramenta de terminal não está disponível nesta sessão. Revisei o código pela leitura, mas recomendo abrir e testar os três perfis antes de mostrar a outras pessoas."
+}

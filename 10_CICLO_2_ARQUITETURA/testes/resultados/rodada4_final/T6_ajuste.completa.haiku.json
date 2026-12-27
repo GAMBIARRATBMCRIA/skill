@@ -1,0 +1,13 @@
+{
+ "caso": "T6_ajuste",
+ "cond": "completa",
+ "modelo": "haiku",
+ "lidos": [
+  "formularios-e-erros.md"
+ ],
+ "seg": 11,
+ "entrada": 12321,
+ "saida": 1683,
+ "custo": 0.0016472700000000002,
+ "resposta": "**Recomendação:** mantenha o botão Salvar sempre ativo. Ao tocar com campos pendentes, não envie: leve a pessoa ao primeiro campo com problema e diga quantos faltam. Um botão cinza sem explicação parece travamento, e a pessoa não sabe o que fazer.\n\n**Supus que:** o formulário é de uma tela só, com validação feita no navegador. Se houver etapas ou validação no servidor (por exemplo, e-mail já cadastrado), o mesmo princípio vale, mas a mensagem muda.\n\n**Decisões:**\n- **Botão sempre ativo, com rótulo fixo \"Salvar\".** Ele não muda de estado, então não parece quebrado. — *Muda se* o formulário for tão simples que a validação nunca falhe.\n- **Ao tocar com pendências, foco no primeiro campo inválido e aviso do tipo \"Faltam 2 campos: E-mail e Telefone\".** Assim a pessoa sabe o que fazer e quanto falta. O aviso deve ser lido por leitor de tela (região com `aria-live`).\n- **Erro junto do campo, com texto e não só cor.** Exemplo: \"Informe um e-mail válido, como nome@dominio.com\". Valide ao sair do campo, não enquanto a pessoa digita.\n- **Marque obrigatórios antes de começar.** Use \"(obrigatório)\" ou asterisco com legenda no topo. Assim ninguém descobre a regra só ao tentar enviar.\n- **Durante o envio, desative o botão e mostre indicador.** Só nesse momento o botão fica inativo, e isso evita envio duplo.\n- **Preserve tudo o que foi digitado** em qualquer erro, inclusive de rede.\n\n**Tela ou fluxo:**\n1. Título e legenda \"Campos com * são obrigatórios\".\n2. Campos na ordem em que a pessoa os usa, com ajuda curta quando o formato importar.\n3. Rodapé fixo com o botão **Salvar** sempre visível e, ao lado, um texto de status (\"Faltam 2 campos\") quando houver pendências.\n\n**Quando der errado:**\n- **Pendências ao tocar em Salvar:** foco no primeiro campo, mensagem de erro junto dele, contagem no topo do formulário.\n- **Erro de rede ou servidor:** \"Não conseguimos salvar. Seus dados continuam aqui. Tentar de novo\". Não limpe o formulário.\n- **Salvo com sucesso:** confirmação clara (\"Cadastro salvo\") e o próximo passo.\n\n**Verificar com pessoas:**\n- Observe 3 a 5 pessoas preenchendo o formulário e pergunte o que esperam quando tocam em Salvar com um campo vazio. Quem usa o formulário com frequência pode responder diferente de quem usa uma vez.\n- Confirme com quem mantém o sistema quais validações acontecem só no servidor. Essas precisam de mensagem própria e não podem ser apresentadas como erro de preenchimento."
+}

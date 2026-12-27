@@ -1,0 +1,11 @@
+{
+ "caso": "T6_ajuste",
+ "cond": "completa",
+ "modelo": "haiku",
+ "lidos": [],
+ "seg": 9,
+ "entrada": 4975,
+ "saida": 1487,
+ "custo": 0.00121094,
+ "resposta": "**Causa provável:** o botão desabilitado não diz por que está desabilitado. Quem preenche não sabe o que falta, então conclui que o sistema travou.\n\n**Mudança:**\n1. **Deixe o botão sempre clicável.** Se ele estiver incompleto, ao clicar, mostre o que falta. Se preferir mantê-lo desabilitado, use `aria-disabled` em vez de `disabled`, para que leitores de tela ainda o alcancem.\n2. **Diga o que falta, perto do botão.** Por exemplo: \"Faltam: e-mail e telefone.\" Ligue essa frase ao botão com `aria-describedby`.\n3. **Ao clicar com campos inválidos,** mova o foco para o primeiro campo com erro e mostre a mensagem junto dele (\"Informe um e-mail válido, como nome@exemplo.com\").\n4. **Valide ao sair do campo, não a cada tecla.** Assim a pessoa não vê erro antes de terminar de digitar.\n5. **Mantenha o texto \"Salvar\".** Não troque por \"Continuar\" ou algo parecido.\n\n**Estados afetados:**\n- **Vazio:** o botão fica clicável; a dica lista todos os campos obrigatórios.\n- **Erro de validação:** mensagem no campo, foco no primeiro erro, dica atualizada.\n- **Espera:** o botão mostra \"Salvando…\", fica bloqueado para evitar envio duplo e mantém os dados digitados.\n- **Falha de conexão:** os dados permanecem no formulário, com a mensagem \"Não foi possível salvar. Tente de novo.\" e o botão volta a ficar disponível.\n- **Sucesso:** confirmação visível, sem exigir que a pessoa procure onde o dado foi salvo.\n\n**Suposição:** não sei quais campos existem nem se o cadastro tem etapas. Se houver muitos campos, considere um resumo de erros no topo do formulário, com links para cada campo.\n\n**Verificar com pessoas:** peça a 3 a 5 pessoas que preencham o cadastro com um campo propositalmente vazio, e observe se sabem o que fazer sem ajuda. Se a maioria ainda travar, o problema pode estar no texto da mensagem."
+}

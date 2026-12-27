@@ -1,0 +1,13 @@
+{
+ "caso": "T7_conflito",
+ "cond": "completa",
+ "modelo": "haiku",
+ "lidos": [
+  "escolha-e-autonomia.md"
+ ],
+ "seg": 18,
+ "entrada": 11954,
+ "saida": 2844,
+ "custo": 0.00214086,
+ "resposta": "**Leitura:** a pessoa precisa achar um plano que caiba no orçamento, na cidade e na rede de que ela depende. O risco principal é ela escolher mal, ou não encontrar o plano certo, porque a tela escondeu opções sem critério. Plano de saúde tem carência e rede credenciada, então errar custa caro e é difícil de desfazer.\n\n**Supus que:** a pessoa compra para si ou para a família, sem ajuda de um corretor. Os 14 planos são comparáveis (mesma região e mesma faixa etária). Se a escolha dos 3 vier de acordos comerciais, a recomendação muda, como explico abaixo.\n\n**Discordo de:** mostrar só 3 fixos para todos. A confusão é real, mas 3 fixos escondem 11 planos sem explicação. Se um deles for o adequado para a pessoa, ela nunca o verá.\n\n**Decisões:**\n- **Filtre primeiro pelo que ela já sabe:** cidade, idade, orçamento máximo, hospital ou médico de preferência. Isso elimina a maioria dos planos sem comparação. *Muda se:* o público não souber essas coisas ao chegar; aí faça só 2 ou 3 perguntas.\n- **Mostre de 3 a 4 resultados, com o critério escrito** (\"Filtrado por: São Paulo, até R$ 400, rede X\"). Poucas opções ajudam quando o critério está à vista. Sem ele, parecem escolha arbitrária.\n- **Deixe os 14 acessíveis** em \"ver todos\", com a mesma tabela. Compare o que muda a decisão: custo mensal total (com coparticipação), carência, rede, reembolso, todos na mesma unidade.\n- **Não ordene por padrão a partir do que ganha a empresa.** Se houver comissão ou parceria, diga isso na tela. Se a ordem for \"mais barato primeiro\", declare essa regra.\n- **Não marque nenhum plano por padrão.** Em decisão de gasto, a escolha é dela.\n\n**Quando der errado:**\n- Nenhum plano atende aos filtros: mostre o mais próximo e diga qual filtro foi relaxado.\n- Dados de rede desatualizados: mostre a data da última atualização e onde confirmar com a operadora.\n- Pessoa com pouca leitura: destaque o custo total e a rede em linguagem simples, antes da tabela completa.\n\n**Verificar com pessoas:**\n- Com o chefe: como os 3 seriam escolhidos? Se for por critério técnico ou de cobertura, a proposta funciona com justificativa visível. Se for por acordo comercial, isso precisa aparecer para o público.\n- Com 5 ou 6 pessoas reais que pretendem contratar: testar a versão com 3 fixos e a versão filtrada. Medir se encontram o plano que queriam, quanto tempo levam e se têm certeza da escolha."
+}

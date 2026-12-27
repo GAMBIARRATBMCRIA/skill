@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmonia Fisioterapia · Sistema de gestão (mockup)</title>
+<style>
+:root{--pri:#0f766e;--pri-d:#0d3b3e;--bg:#f3f6f5;--line:#e3ebe9;--txt:#1f2d2b;--mut:#6b7f7b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:14px}
+.hidden{display:none!important}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.sidebar{background:var(--pri-d);color:#cfe7e3;padding:22px 16px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:40px;height:40px;border-radius:10px;background:#2bb3a3;color:var(--pri-d);display:grid;place-items:center;font-weight:800;font-size:18px}
+.brand b{display:block;color:#fff;font-size:15px}
+.brand small{opacity:.7}
+.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin-bottom:8px}
+.seg{display:grid;gap:6px}
+.seg button{background:transparent;border:1px solid rgba(255,255,255,.18);color:#cfe7e3;padding:8px 10px;border-radius:8px;text-align:left;cursor:pointer;font:inherit}
+.seg button.on{background:#2bb3a3;border-color:#2bb3a3;color:var(--pri-d);font-weight:700}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{background:none;border:0;color:#cfe7e3;text-align:left;padding:9px 10px;border-radius:8px;cursor:pointer;font:inherit}
+.nav button:hover{background:rgba(255,255,255,.07)}
+.nav button.on{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+.sidebar-foot{margin-top:auto;font-size:12px}
+.sidebar-foot b{color:#fff;display:block}
+.sidebar-foot small{opacity:.6;display:block;margin-top:10px}
+.main{min-width:0}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:16px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.topbar h1{font-size:20px;margin:0}
+.content{padding:24px 28px}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.page-head h2{margin:0 0 4px;font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+.card h3{margin:0 0 12px;font-size:15px}
+.card h4{margin:16px 0 8px;font-size:13px}
+.split{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.split>.card{margin-bottom:0}
+.split.pac{grid-template-columns:1.5fr 1fr}
+.kpi small{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.kpi b{display:block;font-size:24px;margin:6px 0 2px}
+.kpi span{color:var(--mut);font-size:12px}
+.kpi.red b{color:#b91c1c}.kpi.amber b{color:#b45309}.kpi.blue b{color:#1d4ed8}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:8px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px 8px;border-bottom:1px solid #f0f4f3;vertical-align:middle}
+.tbl tr.total td{font-weight:700;background:#f7faf9}
+.tbl tr.click{cursor:pointer}
+.tbl tr.click:hover td{background:#f5faf9}
+.tbl tr.sel td{background:#e6f4f1}
+.b{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.b.green{background:#dcfce7;color:#166534}.b.green-dark{background:#14532d;color:#fff}
+.b.amber{background:#fef3c7;color:#92400e}.b.amber-light{background:#fefce8;color:#854d0e}
+.b.red{background:#fee2e2;color:#991b1b}.b.blue{background:#dbeafe;color:#1e40af}.b.gray{background:#e5e7eb;color:#374151}
+.btn{border:0;background:var(--pri);color:#fff;padding:9px 14px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#fff;color:var(--pri);border:1px solid #b7d9d4}
+.btn.sm{padding:5px 10px;font-size:12px}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid #cdd9d6;border-radius:8px;background:#fff;color:var(--txt);width:100%}
+textarea{min-height:70px;resize:vertical}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-weight:600;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.toolbar{margin-bottom:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid #cdd9d6;background:#fff;padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.prod-row{display:grid;grid-template-columns:1.4fr 1.6fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #f0f4f3}
+.bar{height:10px;background:#e2ece9;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri)}
+.right{text-align:right}
+.alerts{display:flex;flex-direction:column;gap:10px}
+.alert{padding:11px 12px;border-left:4px solid;border-radius:8px;display:flex;flex-direction:column;gap:2px;background:#fafafa}
+.alert.red{border-color:#dc2626;background:#fff5f5}.alert.amber{border-color:#d97706;background:#fffbeb}.alert.blue{border-color:#2563eb;background:#f0f6ff}
+.alert span{color:#4b5b58}
+.row-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f4f3}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.muted{color:var(--mut)}
+.small{font-size:12px}
+.note{background:#eef7f5;border:1px solid #cfe7e3;padding:12px 14px;border-radius:10px;color:#2d4b47;font-size:13px;margin-top:4px}
+.red-text{color:#b91c1c}
+.ok{color:#15803d;font-weight:700}
+.inline{display:flex;gap:8px;align-items:center;font-size:13px;color:#cfe7e3}
+.inline select{width:auto}
+.modal-bg{position:fixed;inset:0;background:rgba(10,30,30,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal-box{background:#fff;border-radius:14px;width:min(520px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.modal-box.wide{width:min(780px,100%)}
+.mhead{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.mhead h2{margin:0;font-size:17px}
+.x{background:none;border:0;font-size:22px;cursor:pointer;color:var(--mut)}
+.mbody{padding:18px 20px}
+.mbody h4{margin:16px 0 8px}
+.mfoot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.list{padding-left:18px;margin:8px 0}
+.list li{margin:6px 0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--pri-d);color:#fff;padding:12px 18px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .25s;z-index:20;max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media (max-width:900px){.app{grid-template-columns:1fr}.split,.split.pac{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">H</div><div><b>Harmonia</b><small>Fisioterapia</small></div></div>
+    <div>
+      <div class="lbl">Visualizar como</div>
+      <div class="seg">
+        <button data-p="gerente" onclick="setPerfil('gerente')">Gerente</button>
+        <button data-p="recepcao" onclick="setPerfil('recepcao')">Recepção</button>
+        <button data-p="fisio" onclick="setPerfil('fisio')">Fisioterapeuta</button>
+      </div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sidebar-foot"><div id="user"></div><small>Mockup navegável · dados fictícios</small></div>
+  </aside>
+  <div class="main">
+    <header class="topbar"><h1 id="pageTitle"></h1><div id="topActions"></div></header>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<div id="modal" class="modal-bg hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modalBox">
+    <div class="mhead"><h2 id="mTitle"></h2><button class="x" onclick="closeModal()">×</button></div>
+    <div class="mbody" id="mBody"></div>
+    <div class="mfoot" id="mFoot"></div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+/* ===================== DADOS FICTÍCIOS ===================== */
+const HOJE = '2026-12-27';
+
+const PROFISSIONAIS = {
+  p1: { nome: 'Ana Paula Ribeiro', repasse: 0.5 },
+  p2: { nome: 'Marcos Vinícius Lima', repasse: 0.5 },
+  p3: { nome: 'Juliana Mendes', repasse: 0.6 }
+};
+
+const MODALIDADES = {
+  saude_vida: { nome: 'Saúde Vida', tipo: 'convenio', valor: 45 },
+  bem_estar:  { nome: 'Bem Estar',  tipo: 'convenio', valor: 40 },
+  particular: { nome: 'Particular', tipo: 'particular', valor: 120 }
+};
+
+const USUARIOS = {
+  gerente:  { nome: 'Rafael Teixeira', papel: 'Gerente' },
+  recepcao: { nome: 'Carla Souza', papel: 'Recepcionista' },
+  fisio:    { nome: 'Ana Paula Ribeiro', papel: 'Fisioterapeuta' }
+};
+
+const NAV = {
+  gerente: [
+    ['g_visao', 'Visão geral'],
+    ['g_producao', 'Produção e fechamento'],
+    ['g_glosas', 'Glosas'],
+    ['g_fechamentos', 'Fechamentos e pagamentos'],
+    ['pacientes', 'Pacientes'],
+    ['g_usuarios', 'Usuários e permissões']
+  ],
+  recepcao: [
+    ['r_pendencias', 'Pendências'],
+    ['r_assinaturas', 'Assinaturas'],
+    ['pacientes', 'Pacientes']
+  ],
+  fisio: [
+    ['f_registrar', 'Registrar atendimento'],
+    ['f_meus', 'Meus atendimentos']
+  ]
+};
+
+const PERIODOS = [
+  { id: '2026-11',   label: 'Novembro/2026',                 ini: '2026-11-01', fim: '2026-11-30' },
+  { id: '2026-12-1', label: 'Dezembro/2026 – 1ª quinzena',   ini: '2026-12-01', fim: '2026-12-15' },
+  { id: '2026-12-2', label: 'Dezembro/2026 – 2ª quinzena',   ini: '2026-12-16', fim: '2026-12-31' }
+];
+
+let pacientes = [
+  { id: 'c1', nome: 'Helena Costa',       nasc: '12/04/1978', tel: '(11) 98111-2201', mod: 'saude_vida' },
+  { id: 'c2', nome: 'Roberto Alves',      nasc: '30/09/1965', tel: '(11) 98222-3302', mod: 'saude_vida' },
+  { id: 'c3', nome: 'Beatriz Nogueira',   nasc: '17/02/1990', tel: '(11) 98333-4403', mod: 'bem_estar' },
+  { id: 'c4', nome: 'Sérgio Martins',     nasc: '05/11/1958', tel: '(11) 98444-5504', mod: 'bem_estar' },
+  { id: 'c5', nome: 'Tânia Ferraz',       nasc: '22/07/1984', tel: '(11) 98555-6605', mod: 'particular' },
+  { id: 'c6', nome: 'Luiz Gustavo Pires', nasc: '09/01/1972', tel: '(11) 98666-7706', mod: 'particular' },
+  { id: 'c7', nome: 'Mariana Duarte',     nasc: '14/06/1995', tel: '(11) 98777-8807', mod: 'saude_vida' }
+];
+
+// Autorizações: o histórico fica preservado (g2 esgotada, g6 vencida, g3 é a atual de Roberto)
+let guias = [
+  { id: 'g1', pac: 'c1', num: 'SV-204518', aut: 10, validade: '2027-03-31', emissao: '2026-10-05' },
+  { id: 'g2', pac: 'c2', num: 'SV-198230', aut: 4,  validade: '2026-11-30', emissao: '2026-08-20' },
+  { id: 'g3', pac: 'c2', num: 'SV-210877', aut: 10, validade: '2027-06-30', emissao: '2026-11-28' },
+  { id: 'g4', pac: 'c3', num: 'BE-55102',  aut: 6,  validade: '2027-01-31', emissao: '2026-10-15' },
+  { id: 'g5', pac: 'c4', num: 'BE-55871',  aut: 12, validade: '2027-02-28', emissao: '2026-11-02' },
+  { id: 'g6', pac: 'c7', num: 'SV-190455', aut: 10, validade: '2026-12-10', emissao: '2026-09-10' }
+];
+
+// [id, paciente, profissional, data, guia, assinatura, glosa, fechamento]
+// assinatura: pendente | assinada | conferida
+// glosa: [motivo, status] (status: ativa | regularizada)
+const SESSOES_BASE = [
+  ['S01','c2','p1','2026-11-03','g2','conferida',null,'FEC-001'],
+  ['S02','c2','p1','2026-11-05','g2','conferida',null,'FEC-001'],
+  ['S03','c5','p3','2026-11-05',null,'conferida',null,'FEC-001'],
+  ['S04','c3','p2','2026-11-06','g4','conferida',null,'FEC-001'],
+  ['S05','c2','p1','2026-11-10','g2','conferida',null,'FEC-001'],
+  ['S06','c4','p2','2026-11-11','g5','conferida',null,'FEC-001'],
+  ['S07','c1','p1','2026-11-12','g1','conferida',null,'FEC-001'],
+  ['S08','c6','p3','2026-11-13',null,'conferida',null,'FEC-001'],
+  ['S09','c2','p1','2026-11-17','g2','conferida',null,'FEC-001'],
+  ['S10','c3','p2','2026-11-19','g4','conferida',null,'FEC-001'],
+  ['S11','c6','p3','2026-11-20',null,'conferida',null,'FEC-001'],
+  ['S12','c7','p2','2026-11-24','g6','conferida',null,'FEC-001'],
+  ['S13','c4','p2','2026-11-25','g5','conferida',null,'FEC-001'],
+  ['S14','c1','p1','2026-11-26','g1','conferida',['Número da carteirinha divergente','regularizada'],'FEC-001'],
+  ['S15','c1','p1','2026-12-02','g1','conferida',null,'FEC-002'],
+  ['S16','c3','p2','2026-12-03','g4','conferida',null,'FEC-002'],
+  ['S17','c5','p3','2026-12-04',null,'conferida',null,'FEC-002'],
+  ['S18','c4','p2','2026-12-05','g5','conferida',null,'FEC-002'],
+  ['S19','c2','p1','2026-12-08','g3','conferida',null,'FEC-002'],
+  ['S20','c6','p3','2026-12-09',null,'conferida',null,'FEC-002'],
+  ['S21','c1','p1','2026-12-10','g1','conferida',null,'FEC-002'],
+  ['S22','c3','p2','2026-12-11','g4','conferida',['Procedimento não autorizado para a modalidade','ativa'],null],
+  ['S23','c1','p1','2026-12-16','g1','conferida',null,null],
+  ['S24','c2','p1','2026-12-17','g3','assinada',null,null],
+  ['S25','c4','p2','2026-12-18','g5','pendente',null,null],
+  ['S26','c3','p2','2026-12-18','g4','conferida',null,null],
+  ['S27','c5','p3','2026-12-19',null,'conferida',null,null],
+  ['S28','c6','p3','2026-12-19',null,'pendente',null,null],
+  ['S29','c2','p1','2026-12-21','g3','conferida',['Assinatura do paciente ausente na guia','ativa'],null],
+  ['S30','c1','p1','2026-12-22','g1','conferida',['Código do procedimento divergente','regularizada'],null]
+];
+
+let sessoes = SESSOES_BASE.map(([id, pac, prof, data, guia, ass, glosa, fech]) => ({
+  id, pac, prof, data, guia, ass,
+  glosa: glosa ? { motivo: glosa[0], status: glosa[1] } : null,
+  fech,
+  mod: pacientes.find(p => p.id === pac).mod
+}));
+
+let fechamentos = [
+  { id: 'FEC-001', periodo: '2026-11',   label: 'Novembro/2026',               criado: '2026-12-02', status: 'pago',        pagoEm: '2026-12-05' },
+  { id: 'FEC-002', periodo: '2026-12-1', label: 'Dezembro/2026 – 1ª quinzena', criado: '2026-12-17', status: 'aguardando', pagoEm: null }
+];
+
+const EQUIPE = [
+  { nome: 'Rafael Teixeira',     perfil: 'Gerente',        ativo: true,  ultimo: '27/12/2026 08:12' },
+  { nome: 'Carla Souza',         perfil: 'Recepcionista',  ativo: true,  ultimo: '27/12/2026 07:55' },
+  { nome: 'Patrícia Gomes',      perfil: 'Recepcionista',  ativo: false, ultimo: '10/11/2026 12:30' },
+  { nome: 'Ana Paula Ribeiro',   perfil: 'Fisioterapeuta', ativo: true,  ultimo: '26/12/2026 17:40' },
+  { nome: 'Marcos Vinícius Lima',perfil: 'Fisioterapeuta', ativo: true,  ultimo: '26/12/2026 18:02' },
+  { nome: 'Juliana Mendes',      perfil: 'Fisioterapeuta', ativo: true,  ultimo: '23/12/2026 09:15' }
+];
+
+const PERMISSOES = [
+  ['Cadastrar pacientes e autorizações', '✓', '✓', '—'],
+  ['Registrar atendimentos', '—', '—', '✓'],
+  ['Conferir assinaturas', '✓', '✓', '—'],
+  ['Regularizar glosas', '✓', '✓', 'Ver as próprias'],
+  ['Ver valores, produção e repasses', '✓', '—', '—'],
+  ['Criar e pagar fechamentos', '✓', '—', '—'],
+  ['Gerenciar usuários e permissões', '✓', '—', '—']
+];
+
+/* ===================== ESTADO ===================== */
+const state = {
+  perfil: 'gerente',
+  view: 'g_visao',
+  periodo: '2026-12-2',
+  busca: '',
+  pacSel: null,
+  filtroFisio: 'todos',
+  filtroGlosa: 'ativas',
+  form: { pac: '', data: HOJE, guia: null, obs: '' }
+};
+
+/* ===================== HELPERS ===================== */
+const $ = s => document.querySelector(s);
+const fmtBRL = v => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const fmtData = iso => {
+  if (!iso) return '—';
+  const [y, m, d] = iso.split('-');
+  return `${d}/${m}/${y}`;
+};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const soma = (arr, f) => arr.reduce((t, x) => t + f(x), 0);
+const pac = id => pacientes.find(p => p.id === id);
+const guiaById = id => guias.find(g => g.id === id);
+const nomeProf = id => PROFISSIONAIS[id].nome;
+const valorSessao = s => MODALIDADES[s.mod].valor;
+const repasse = s => valorSessao(s) * PROFISSIONAIS[s.prof].repasse;
+const glosaAtiva = s => !!(s.glosa && s.glosa.status === 'ativa');
+const elegivel = s => s.ass === 'conferida' && !glosaAtiva(s) && !s.fech;
+const byDataDesc = (a, b) => b.data.localeCompare(a.data);
+const periodo = () => PERIODOS.find(p => p.id === state.periodo);
+const noPeriodo = p => sessoes.filter(s => s.data >= p.ini && s.data <= p.fim);
+const totalFech = fid => soma(sessoes.filter(s => s.fech === fid), repasse);
+
+function guiaStatus(g) {
+  const usadas = sessoes.filter(s => s.guia === g.id).length;
+  if (usadas >= g.aut) return { k: 'esgotada', t: 'Esgotada', c: 'gray', usadas };
+  if (g.validade < HOJE) return { k: 'vencida', t: 'Vencida', c: 'red', usadas };
+  return { k: 'ativa', t: 'Ativa', c: 'green', usadas };
+}
+const guiaAtiva = pid => guias.find(g => g.pac === pid && guiaStatus(g).k === 'ativa');
+
+function statusSessao(s) {
+  if (glosaAtiva(s)) return { t: 'Glosada', c: 'red' };
+  if (s.fech) {
+    const f = fechamentos.find(x => x.id === s.fech);
+    return f && f.status === 'pago' ? { t: 'Paga', c: 'green-dark' } : { t: 'Em fechamento', c: 'blue' };
+  }
+  if (s.ass === 'pendente') return { t: 'Aguardando assinatura', c: 'amber' };
+  if (s.ass === 'assinada') return { t: 'Aguardando conferência', c: 'amber-light' };
+  if (s.glosa) return { t: 'Regularizada', c: 'green' };
+  return { t: 'Confirmada', c: 'green' };
+}
+const badge = s => { const st = statusSessao(s); return `<span class="b ${st.c}">${st.t}</span>`; };
+
+function kpi(t, v, sub, cls = '') {
+  return `<div class="card kpi ${cls}"><small>${t}</small><b>${v}</b><span>${sub}</span></div>`;
+}
+
+function resumoProd(p) {
+  const ss = noPeriodo(p);
+  return Object.entries(PROFISSIONAIS).map(([id, pr]) => {
+    const m = ss.filter(s => s.prof === id);
+    const el = m.filter(elegivel);
+    return {
+      id, nome: pr.nome,
+      total: m.length,
+      conf: m.filter(s => s.ass === 'conferida' && !glosaAtiva(s)).length,
+      aguard: m.filter(s => s.ass !== 'conferida' && !glosaAtiva(s)).length,
+      glosa: m.filter(glosaAtiva).length,
+      fech: m.filter(s => s.fech).length,
+      qtdReceber: el.length,
+      bruto: soma(el, valorSessao),
+      receber: soma(el, repasse)
+    };
+  });
+}
+
+function alertasGuias() {
+  const out = [];
+  pacientes.forEach(p => {
+    if (p.mod === 'particular') return;
+    const ativas = guias.filter(g => g.pac === p.id && guiaStatus(g).k === 'ativa');
+    if (!ativas.length) {
+      out.push({ tipo: 'sem', pac: p, txt: `${p.nome} não tem autorização ativa (${MODALIDADES[p.mod].nome}).` });
+      return;
+    }
+    ativas.forEach(g => {
+      const saldo = g.aut - guiaStatus(g).usadas;
+      if (saldo <= 2) out.push({ tipo: 'saldo', pac: p, txt: `${p.nome}: restam ${saldo} sessão(ões) na guia ${g.num}.` });
+    });
+  });
+  return out;
+}
+
+/* ===================== ESTRUTURA ===================== */
+function setPerfil(p) { state.perfil = p; state.view = NAV[p][0][0]; state.pacSel = null; render(); }
+function go(v) { state.view = v; render(); }
+function setPeriodo(v) { state.periodo = v; render(); }
+
+function render() {
+  document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.p === state.perfil));
+  const nav = NAV[state.perfil];
+  if (!nav.some(n => n[0] === state.view)) state.view = nav[0][0];
+  $('#nav').innerHTML = nav.map(([id, t]) => `<button class="${id === state.view ? 'on' : ''}" onclick="go('${id}')">${t}</button>`).join('');
+  const u = USUARIOS[state.perfil];
+  $('#user').innerHTML = `<b>${esc(u.nome)}</b><span>${esc(u.papel)}</span>`;
+  $('#pageTitle').textContent = nav.find(n => n[0] === state.view)[1];
+  $('#topActions').innerHTML = topActions();
+  $('#content').innerHTML = VIEWS[state.view]();
+  if (state.view === 'pacientes') { renderListaPac(); renderDetPac(); }
+}
+
+function topActions() {
+  if (['g_visao', 'g_producao'].includes(state.view)) {
+    return `<label class="inline">Período
+      <select onchange="setPeriodo(this.value)">
+        ${PERIODOS.map(p => `<option value="${p.id}" ${p.id === state.periodo ? 'selected' : ''}>${p.label}</option>`).join('')}
+      </select></label>`;
+  }
+  if (state.view === 'pacientes') return `<button class="btn" onclick="abrirNovoPaciente()">+ Novo paciente</button>`;
+  return '';
+}
+
+const VIEWS = {
+  g_visao: vVisao, g_producao: vProducao, g_glosas: vGlosas, g_fechamentos: vFechamentos,
+  pacientes: vPacientes, g_usuarios: vUsuarios,
+  r_pendencias: vPendencias, r_assinaturas: vAssinaturas,
+  f_registrar: vRegistrar, f_meus: vMeus
+};
+
+/* ===================== GERENTE ===================== */
+function vVisao() {
+  const p = periodo(), ss = noPeriodo(p), gl = ss.filter(glosaAtiva);
+  const prod = resumoProd(p);
+  const bmax = Math.max(1, ...prod.map(x => x.bruto));
+  const aguard = ss.filter(s => !glosaAtiva(s) && s.ass !== 'conferida');
+  const conf = ss.filter(s => s.ass === 'conferida' && !glosaAtiva(s));
+  const receber = soma(prod, x => x.receber);
+  const fp = fechamentos.filter(f => f.status === 'aguardando');
+  const alertas = alertasGuias();
+  return `
+    <div class="cards">
+      ${kpi('Sessões realizadas', ss.length, 'no período selecionado')}
+      ${kpi('Confirmadas', conf.length, 'assinatura conferida')}
+      ${kpi('Aguardando', aguard.length, 'assinatura ou conferência', 'amber')}
+      ${kpi('Glosadas', gl.length, fmtBRL(soma(gl, valorSessao)) + ' fora do cálculo', 'red')}
+      ${kpi('A repassar', fmtBRL(receber), 'sessões elegíveis ainda não fechadas', 'blue')}
+      ${kpi('Fechamentos abertos', fp.length, fmtBRL(soma(fp, f => totalFech(f.id))) + ' aguardando pagamento')}
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>Produção por profissional</h3>
+        ${prod.map(x => `
+          <div class="prod-row">
+            <div><b>${esc(x.nome)}</b>
+              <div class="muted small">${x.total} realizadas · ${x.conf} confirmadas · ${x.aguard} aguardando · ${x.glosa} glosadas</div></div>
+            <div class="bar"><i style="width:${Math.round(x.bruto / bmax * 100)}%"></i></div>
+            <div class="right"><b>${fmtBRL(x.receber)}</b><div class="muted small">a repassar</div></div>
+          </div>`).join('')}
+      </div>
+      <div class="card">
+        <h3>Pede atenção</h3>
+        <div class="alerts">
+          ${gl.map(s => `<div class="alert red"><b>Glosa · ${esc(pac(s.pac).nome)}</b><span>${esc(s.glosa.motivo)} — ${fmtBRL(valorSessao(s))}</span></div>`).join('')}
+          ${aguard.length ? `<div class="alert amber"><b>${aguard.length} sessão(ões)</b><span>aguardando assinatura ou conferência da recepção</span></div>` : ''}
+          ${alertas.map(a => `<div class="alert ${a.tipo === 'sem' ? 'red' : 'amber'}"><b>Autorização</b><span>${esc(a.txt)}</span></div>`).join('')}
+          ${fp.map(f => `<div class="alert blue"><b>${f.id} aguardando pagamento</b><span>${fmtBRL(totalFech(f.id))} · ${esc(f.label)}</span></div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+function vProducao() {
+  const p = periodo(), prod = resumoProd(p);
+  const tot = k => soma(prod, x => x[k]);
+  return `
+    <div class="page-head">
+      <div>
+        <h2>Produção do período</h2>
+        <p class="muted">${p.label} · ${fmtData(p.ini)} a ${fmtData(p.fim)}</p>
+      </div>
+      <button class="btn" onclick="abrirPrevia()">Gerar prévia do fechamento</button>
+    </div>
+    <div class="card">
+      <table class="tbl">
+        <thead><tr>
+          <th>Profissional</th><th>Realizadas</th><th>Confirmadas</th><th>Aguardando</th>
+          <th>Glosadas</th><th>Em fechamento</th><th>Valor elegível</th><th>A repassar</th>
+        </tr></thead>
+        <tbody>
+          ${prod.map(x => `<tr>
+            <td><b>${esc(x.nome)}</b></td><td>${x.total}</td><td>${x.conf}</td>
+            <td>${x.aguard ? `<span class="b amber">${x.aguard}</span>` : '0'}</td>
+            <td>${x.glosa ? `<span class="b red">${x.glosa}</span>` : '0'}</td>
+            <td>${x.fech}</td><td>${fmtBRL(x.bruto)}</td><td><b>${fmtBRL(x.receber)}</b></td>
+          </tr>`).join('')}
+          <tr class="total">
+            <td>Total</td><td>${tot('total')}</td><td>${tot('conf')}</td><td>${tot('aguard')}</td>
+            <td>${tot('glosa')}</td><td>${tot('fech')}</td><td>${fmtBRL(tot('bruto'))}</td><td>${fmtBRL(tot('receber'))}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <b>Regra do cálculo:</b> entram no fechamento apenas sessões com assinatura conferida, sem glosa ativa e ainda não incluídas em outro fechamento.
+      Sessões glosadas e pendentes aparecem aqui, mas não são somadas.
+    </div>`;
+}
+
+function abrirPrevia() {
+  const p = periodo(), ss = noPeriodo(p), prod = resumoProd(p);
+  const tot = soma(prod, x => x.qtdReceber), totBruto = soma(prod, x => x.bruto), totRec = soma(prod, x => x.receber);
+  const fora = {
+    glosa: ss.filter(glosaAtiva),
+    aguard: ss.filter(s => !glosaAtiva(s) && s.ass !== 'conferida'),
+    fech: ss.filter(s => s.fech)
+  };
+  const html = `
+    <p class="muted">Prévia do fechamento de <b>${esc(p.label)}</b>. Confira antes de confirmar. Nenhum valor é pago até o pagamento ser marcado.</p>
+    <table class="tbl">
+      <thead><tr><th>Profissional</th><th>Sessões</th><th>Valor bruto</th><th>Repasse</th><th>A pagar</th></tr></thead>
+      <tbody>
+        ${prod.map(x => `<tr><td>${esc(x.nome)}</td><td>${x.qtdReceber}</td><td>${fmtBRL(x.bruto)}</td>
+          <td>${Math.round(PROFISSIONAIS[x.id].repasse * 100)}%</td><td><b>${fmtBRL(x.receber)}</b></td></tr>`).join('')}
+        <tr class="total"><td>Total</td><td>${tot}</td><td>${fmtBRL(totBruto)}</td><td></td><td>${fmtBRL(totRec)}</td></tr>
+      </tbody>
+    </table>
+    <h4>Fica de fora deste fechamento</h4>
+    <ul class="list">
+      <li><span class="b red">Glosadas</span> ${fora.glosa.length} sessão(ões), ${fmtBRL(soma(fora.glosa, valorSessao))} aguardando regularização</li>
+      <li><span class="b amber">Sem conferência</span> ${fora.aguard.length} sessão(ões) aguardando assinatura ou conferência</li>
+      <li><span class="b blue">Já em fechamento</span> ${fora.fech.length} sessão(ões)</li>
+    </ul>`;
+  const foot = tot > 0
+    ? `<button class="btn ghost" onclick="closeModal()">Voltar</button><button class="btn" onclick="criarFechamento()">Confirmar e criar fechamento</button>`
+    : `<button class="btn ghost" onclick="closeModal()">Fechar</button>`;
+  openModal('Prévia do fechamento', html, foot, true);
+}
+
+function criarFechamento() {
+  const p = periodo();
+  const ids = noPeriodo(p).filter(elegivel);
+  if (!ids.length) { toast('Não há sessões elegíveis neste período.'); return; }
+  const id = `FEC-${String(fechamentos.length + 1).padStart(3, '0')}`;
+  ids.forEach(s => s.fech = id);
+  fechamentos.unshift({ id, periodo: p.id, label: p.label, criado: HOJE, status: 'aguardando', pagoEm: null });
+  closeModal();
+  toast(`Fechamento ${id} criado com ${ids.length} sessões.`);
+  render();
+}
+
+function vGlosas() {
+  const f = state.filtroGlosa;
+  const lista = sessoes.filter(s => s.glosa && (f === 'todas' || (f === 'ativas' ? glosaAtiva(s) : s.glosa.status === 'regularizada'))).sort(byDataDesc);
+  const chip = (k, t) => `<button class="chip ${f === k ? 'on' : ''}" onclick="setFiltroGlosa('${k}')">${t}</button>`;
+  return `
+    <div class="page-head">
+      <div>
+        <h2>Glosas</h2>
+        <p class="muted">Sessões rejeitadas pelo convênio. O atendimento original e o motivo continuam registrados.
+          Ao regularizar, o valor volta ao cálculo do próximo fechamento.</p>
+      </div>
+    </div>
+    <div class="chips">${chip('ativas', 'Ativas')}${chip('regularizadas', 'Regularizadas')}${chip('todas', 'Todas')}</div>
+    <div class="card">
+      ${lista.length ? `
+      <table class="tbl">
+        <thead><tr><th>Data</th><th>Paciente</th><th>Profissional</th><th>Motivo</th><th>Valor</th><th>Situação</th><th></th></tr></thead>
+        <tbody>
+          ${lista.map(s => `<tr>
+            <td>${fmtData(s.data)}</td><td>${esc(pac(s.pac).nome)}</td><td>${esc(nomeProf(s.prof))}</td>
+            <td>${esc(s.glosa.motivo)}</td><td>${fmtBRL(valorSessao(s))}</td>
+            <td>${glosaAtiva(s) ? '<span class="b red">Ativa</span>' : '<span class="b green">Regularizada</span>'}</td>
+            <td>${glosaAtiva(s) ? `<button class="btn sm" onclick="regularizarGlosa('${s.id}')">Marcar regularizada</button>` : ''}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>` : '<p class="muted">Nenhuma glosa nesta lista.</p>'}
+    </div>`;
+}
+
+function vFechamentos() {
+  const rows = fechamentos.map(f => {
+    const ss = sessoes.filter(s => s.fech === f.id);
+    return `<tr>
+      <td><b>${f.id}</b></td><td>${esc(f.label)}</td><td>${fmtData(f.criado)}</td><td>${ss.length}</td>
+      <td>${fmtBRL(soma(ss, repasse))}</td>
+      <td>${f.status === 'pago' ? `<span class="b green">Paga em ${fmtData(f.pagoEm)}</span>` : '<span class="b amber">Aguardando pagamento</span>'}</td>
+      <td style="white-space:nowrap">
+        <button class="btn sm ghost" onclick="verFechamento('${f.id}')">Detalhes</button>
+        ${f.status === 'aguardando' ? `<button class="btn sm" onclick="confirmarPagamento('${f.id}')">Marcar como pago</button>` : ''}
+      </td></tr>`;
+  }).join('');
+  return `
+    <div class="page-head">
+      <div>
+        <h2>Fechamentos e pagamentos</h2>
+        <p class="muted">Histórico de fechamentos. Um fechamento só pode ser pago depois de criado a partir da prévia.</p>
+      </div>
+    </div>
+    <div class="card">
+      <table class="tbl">
+        <thead><tr><th>Número</th><th>Período</th><th>Criado em</th><th>Sessões</th><th>Repasse total</th><th>Situação</th><th></th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
+function verFechamento(fid) {
+  const f = fechamentos.find(x => x.id === fid);
+  const ss = sessoes.filter(s => s.fech === fid).sort(byDataDesc);
+  openModal(`Fechamento ${f.id}`, `
+    <p class="muted">${esc(f.label)} · ${ss.length} sessões · total ${fmtBRL(soma(ss, repasse))}</p>
+    <table class="tbl">
+      <thead><tr><th>Data</th><th>Paciente</th><th>Profissional</th><th>Modalidade</th><th>Repasse</th></tr></thead>
+      <tbody>${ss.map(s => `<tr><td>${fmtData(s.data)}</td><td>${esc(pac(s.pac).nome)}</td><td>${esc(nomeProf(s.prof))}</td>
+        <td>${MODALIDADES[s.mod].nome}</td><td>${fmtBRL(repasse(s))}</td></tr>`).join('')}</tbody>
+    </table>`,
+    `<button class="btn ghost" onclick="closeModal()">Fechar</button>`, true);
+}
+
+function confirmarPagamento(fid) {
+  const total = totalFech(fid);
+  openModal('Confirmar pagamento', `
+    <p>Marcar o fechamento <b>${fid}</b> como pago, no valor de <b>${fmtBRL(total)}</b>?</p>
+    <p class="muted small">A data de hoje será registrada como data do pagamento.</p>`,
+    `<button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn" onclick="pagarFechamento('${fid}')">Confirmar pagamento</button>`);
+}
+
+function pagarFechamento(fid) {
+  const f = fechamentos.find(x => x.id === fid);
+  f.status = 'pago';
+  f.pagoEm = HOJE;
+  closeModal();
+  toast(`Fechamento ${fid} marcado como pago.`);
+  render();
+}
+
+function vUsuarios() {
+  return `
+    <div class="page-head">
+      <div>
+        <h2>Usuários e permissões</h2>
+        <p class="muted">Cada pessoa acessa apenas o que é necessário para o seu trabalho.</p>
+      </div>
+      <button class="btn" onclick="toast('Mockup: abriria o cadastro de um novo usuário.')">+ Novo usuário</button>
+    </div>
+    <div class="card">
+      <table class="tbl">
+        <thead><tr><th>Nome</th><th>Perfil</th><th>Situação</th><th>Último acesso</th><th></th></tr></thead>
+        <tbody>
+          ${EQUIPE.map(u => `<tr>
+            <td><b>${esc(u.nome)}</b></td><td>${esc(u.perfil)}</td>
+            <td>${u.ativo ? '<span class="b green">Ativo</span>' : '<span class="b gray">Inativo</span>'}</td>
+            <td>${esc(u.ultimo)}</td>
+            <td><button class="btn sm ghost" onclick="toast('Mockup: abriria as permissões de ${esc(u.nome)}.')">Permissões</button></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Matriz de permissões</h3>
+      <table class="tbl">
+        <thead><tr><th>Ação</th><th>Gerente</th><th>Recepção</th><th>Fisioterapeuta</th></tr></thead>
+        <tbody>
+          ${PERMISSOES.map(r => `<tr><td>${r[0]}</td>
+            ${r.slice(1).map(c => `<td>${c === '✓' ? '<span class="ok">✓</span>' : `<span class="muted">${c}</span>`}</td>`).join('')}
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+/* ===================== PACIENTES (gerente e recepção) ===================== */
+function vPacientes() {
+  return `
+    <div class="split pac">
+      <div class="card">
+        <div class="toolbar"><input type="search" placeholder="Buscar paciente pelo nome..." value="${esc(state.busca)}" oninput="filtrarPac(this.value)"></div>
+        <div id="listaPac"></div>
+      </div>
+      <div class="card" id="detalhePac"></div>
+    </div>`;
+}
+
+function renderListaPac() {
+  const q = state.busca.trim().toLowerCase();
+  const lista = pacientes.filter(p => p.nome.toLowerCase().includes(q)).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  $('#listaPac').innerHTML = `
+    <table class="tbl">
+      <thead><tr><th>Paciente</th><th>Modalidade</th><th>Autorização ativa</th><th>Pendências</th></tr></thead>
+      <tbody>${lista.map(p => {
+        const pend = sessoes.filter(s => s.pac === p.id && (s.ass !== 'conferida' || glosaAtiva(s))).length;
+        const g = guiaAtiva(p.id);
+        const info = p.mod === 'particular' ? '<span class="muted">Particular</span>'
+          : g ? `${esc(g.num)} <span class="muted small">· restam ${g.aut - guiaStatus(g).usadas}</span>`
+          : '<span class="b red">Sem autorização ativa</span>';
+        return `<tr class="click ${state.pacSel === p.id ? 'sel' : ''}" onclick="selPac('${p.id}')">
+          <td><b>${esc(p.nome)}</b></td><td>${MODALIDADES[p.mod].nome}</td><td>${info}</td>
+          <td>${pend ? `<span class="b amber">${pend}</span>` : '<span class="muted">—</span>'}</td></tr>`;
+      }).join('') || '<tr><td colspan="4" class="muted">Nenhum paciente encontrado.</td></tr>'}</tbody>
+    </table>`;
+}
+
+function renderDetPac() {
+  const el = $('#detalhePac'), p = pac(state.pacSel);
+  if (!p) { el.innerHTML = '<p class="muted">Selecione um paciente para ver cadastro, autorizações e atendimentos.</p>'; return; }
+  const gs = guias.filter(g => g.pac === p.id).sort((a, b) => b.emissao.localeCompare(a.emissao));
+  const ss = sessoes.filter(s => s.pac === p.id).sort(byDataDesc).slice(0, 8);
+  el.innerHTML = `
+    <h3>${esc(p.nome)}</h3>
+    <p class="muted small">Nascimento ${esc(p.nasc)} · ${esc(p.tel)}</p>
+    <p><span class="b gray">${MODALIDADES[p.mod].nome}</span></p>
+    <div class="section-head">
+      <h4>Autorizações</h4>
+      ${p.mod !== 'particular' ? `<button class="btn sm" onclick="abrirNovaGuia('${p.id}')">Nova autorização</button>` : ''}
+    </div>
+    ${gs.length ? gs.map(g => {
+      const st = guiaStatus(g);
+      return `<div class="row-item"><div><b>${esc(g.num)}</b>
+        <div class="muted small">Emitida em ${fmtData(g.emissao)} · válida até ${fmtData(g.validade)}</div></div>
+        <div class="right"><span class="b ${st.c}">${st.t}</span><div class="muted small">${st.usadas} de ${g.aut} usadas</div></div></div>`;
+    }).join('') : '<p class="muted">Nenhuma autorização cadastrada.</p>'}
+    <p class="muted small">Autorizações anteriores continuam no histórico.</p>
+    <h4>Últimos atendimentos</h4>
+    ${ss.length ? ss.map(s => `<div class="row-item"><div>${fmtData(s.data)} · ${esc(nomeProf(s.prof))}</div>${badge(s)}</div>`).join('')
+      : '<p class="muted">Nenhum atendimento registrado.</p>'}`;
+}
+
+function selPac(id) { state.pacSel = id; renderListaPac(); renderDetPac(); }
+function filtrarPac(v) { state.busca = v; renderListaPac(); }
+
+function abrirNovoPaciente() {
+  openModal('Novo paciente', `
+    <div class="grid2">
+      <label class="field">Nome completo<input id="pNome"></label>
+      <label class="field">Data de nascimento<input id="pNasc" placeholder="dd/mm/aaaa"></label>
+      <label class="field">Telefone<input id="pTel"></label>
+      <label class="field">Modalidade<select id="pMod">
+        ${Object.entries(MODALIDADES).map(([k, m]) => `<option value="${k}">${m.nome}</option>`).join('')}
+      </select></label>
+    </div>
+    <p class="muted small">Para convênios, a autorização é cadastrada logo depois, em “Nova autorização”.</p>`,
+    `<button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn" onclick="salvarNovoPaciente()">Salvar cadastro</button>`);
+}
+
+function salvarNovoPaciente() {
+  const nome = $('#pNome').value.trim();
+  if (!nome) { toast('Informe o nome do paciente.'); return; }
+  const id = 'c' + (pacientes.length + 1);
+  pacientes.push({ id, nome, nasc: $('#pNasc').value || '—', tel: $('#pTel').value || '—', mod: $('#pMod').value });
+  state.pacSel = id;
+  closeModal();
+  toast('Cadastro salvo.');
+  render();
+}
+
+function abrirNovaGuia(pid) {
+  const p = pac(pid);
+  openModal('Nova autorização · ' + p.nome, `
+    <p class="muted">A autorização anterior continua registrada no histórico do paciente.</p>
+    <div class="grid2">
+      <label class="field">Número da guia<input id="gNum" placeholder="Ex.: SV-212340"></label>
+      <label class="field">Sessões autorizadas<input id="gAut" type="number" min="1" value="10"></label>
+      <label class="field">Data de emissão<input id="gEmi" type="date" value="${HOJE}"></label>
+      <label class="field">Validade<input id="gVal" type="date" value="2027-06-30"></label>
+    </div>`,
+    `<button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn" onclick="salvarNovaGuia('${pid}')">Salvar autorização</button>`);
+}
+
+function salvarNovaGuia(pid) {
+  const num = $('#gNum').value.trim(), aut = parseInt($('#gAut').value, 10), emi = $('#gEmi').value, val = $('#gVal').value;
+  if (!num || !(aut > 0) || !val) { toast('Preencha número, quantidade e validade.'); return; }
+  guias.push({ id: 'g' + (guias.length + 1), pac: pid, num, aut, validade: val, emissao: emi || HOJE });
+  closeModal();
+  toast('Autorização registrada. Histórico anterior preservado.');
+  render();
+}
+
+/* ===================== RECEPÇÃO ===================== */
+function vPendencias() {
+  const pend = sessoes.filter(s => s.ass === 'pendente').sort(byDataDesc);
+  const conf = sessoes.filter(s => s.ass === 'assinada').sort(byDataDesc);
+  const gl = sessoes.filter(glosaAtiva).sort(byDataDesc);
+  const al = alertasGuias();
+  return `
+    <div class="cards">
+      ${kpi('Aguardando assinatura', pend.length, 'paciente ainda não assinou', 'amber')}
+      ${kpi('Para conferir', conf.length, 'assinadas, falta conferir', 'amber')}
+      ${kpi('Glosas para regularizar', gl.length, 'sessões fora do cálculo', 'red')}
+      ${kpi('Autorizações a renovar', al.length, 'sem guia ativa ou saldo baixo', 'blue')}
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3>Sessões e glosas pendentes</h3>
+        ${gl.map(s => `<div class="row-item"><div><b>${esc(pac(s.pac).nome)}</b> · ${fmtData(s.data)}
+            <div class="muted small">Glosa: ${esc(s.glosa.motivo)}</div></div>
+            <button class="btn sm" onclick="regularizarGlosa('${s.id}')">Marcar regularizada</button></div>`).join('')}
+        ${(pend.length || conf.length) ? `<div class="row-item"><div><b>${pend.length + conf.length} assinatura(s)</b>
+            <div class="muted small">Confirme as assinaturas para liberar as sessões ao pagamento.</div></div>
+            <button class="btn sm ghost" onclick="go('r_assinaturas')">Ver assinaturas</button></div>` : ''}
+        ${(!gl.length && !pend.length && !conf.length) ? '<p class="muted">Nada pendente. Tudo em dia.</p>' : ''}
+      </div>
+      <div class="card">
+        <h3>Autorizações</h3>
+        <div class="alerts">
+          ${al.length ? al.map(a => `<div class="alert ${a.tipo === 'sem' ? 'red' : 'amber'}">
+              <b>${esc(a.pac.nome)}</b><span>${esc(a.txt)}</span>
+              <div style="margin-top:6px"><button class="btn sm ghost" onclick="abrirNovaGuia('${a.pac.id}')">Nova autorização</button></div>
+            </div>`).join('') : '<p class="muted">Todas as autorizações estão em ordem.</p>'}
+        </div>
+      </div>
+    </div>`;
+}
+
+function vAssinaturas() {
+  const lista = sessoes.filter(s => s.ass !== 'conferida').sort(byDataDesc);
+  return `
+    <div class="page-head">
+      <div>
+        <h2>Assinaturas dos atendimentos</h2>
+        <p class="muted">Primeiro marque a assinatura recebida do paciente; depois confira. A sessão só entra no pagamento depois de conferida.</p>
+      </div>
+    </div>
+    <div class="card">
+      ${lista.length ? `
+      <table class="tbl">
+        <thead><tr><th>Data</th><th>Paciente</th><th>Profissional</th><th>Situação</th><th></th></tr></thead>
+        <tbody>
+          ${lista.map(s => `<tr>
+            <td>${fmtData(s.data)}</td><td>${esc(pac(s.pac).nome)}</td><td>${esc(nomeProf(s.prof))}</td><td>${badge(s)}</td>
+            <td>${s.ass === 'pendente'
+              ? `<button class="btn sm ghost" onclick="receberAssinatura('${s.id}')">Assinatura recebida</button>`
+              : `<button class="btn sm" onclick="conferirAssinatura('${s.id}')">Conferir e confirmar</button>`}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>` : '<p class="muted">Nenhuma assinatura pendente. Tudo em dia.</p>'}
+    </div>`;
+}
+
+function receberAssinatura(id) {
+  sessoes.find(s => s.id === id).ass = 'assinada';
+  toast('Assinatura registrada. Falta a conferência.');
+  render();
+}
+
+function conferirAssinatura(id) {
+  sessoes.find(s => s.id === id).ass = 'conferida';
+  toast('Sessão confirmada.');
+  render();
+}
+
+function regularizarGlosa(id) {
+  const s = sessoes.find(x => x.id === id);
+  s.glosa.status = 'regularizada';
+  toast('Glosa regularizada. O valor volta ao cálculo do próximo fechamento.');
+  render();
+}
+
+/* ===================== FISIOTERAPEUTA (Ana Paula Ribeiro = p1) ===================== */
+function vRegistrar() {
+  const f = state.form, p = f.pac ? pac(f.pac) : null;
+  let guiaHtml = '';
+  if (p) {
+    if (p.mod === 'particular') {
+      guiaHtml = '<p class="muted small">Atendimento particular: não precisa de guia.</p>';
+    } else {
+      const ativas = guias.filter(g => g.pac === p.id && guiaStatus(g).k === 'ativa');
+      guiaHtml = ativas.length
+        ? `<label class="field">Guia / autorização
+             <select onchange="setForm('guia',this.value)">
+               ${ativas.map(g => `<option value="${g.id}" ${g.id === f.guia ? 'selected' : ''}>${esc(g.num)} · ${guiaStatus(g).usadas} de ${g.aut} usadas</option>`).join('')}
+             </select></label>`
+        : '<div class="alert red"><b>Sem autorização ativa</b><span>Avise a recepção antes de registrar este atendimento.</span></div>';
+    }
+  }
+  const recentes = sessoes.filter(s => s.prof === 'p1').sort(byDataDesc).slice(0, 6);
+  return `
+    <div class="split">
+      <div class="card">
+        <h3>Novo atendimento</h3>
+        <label class="field">Paciente
+          <select onchange="setForm('pac',this.value)">
+            <option value="">Selecione o paciente...</option>
+            ${pacientes.map(x => `<option value="${x.id}" ${x.id === f.pac ? 'selected' : ''}>${esc(x.nome)}</option>`).join('')}
+          </select></label>
+        <div class="grid2">
+          <label class="field">Data do atendimento
+            <input type="date" value="${f.data}" onchange="setForm('data',this.value)"></label>
+          <div class="field">Modalidade
+            <div style="padding-top:8px">${p ? `<span class="b gray">${MODALIDADES[p.mod].nome}</span>` : '<span class="muted small">Escolha um paciente</span>'}</div></div>
+        </div>
+        ${guiaHtml}
+        <label class="field">Observações (opcional)
+          <textarea onchange="setForm('obs',this.value)">${esc(f.obs)}</textarea></label>
+        <button class="btn" onclick="salvarAtendimento()">Registrar atendimento</button>
+        <p class="muted small" style="margin-top:12px">Depois de registrar, o paciente assina a sessão e a recepção confere a assinatura.</p>
+      </div>
+      <div class="card">
+        <h3>Meus últimos registros</h3>
+        ${recentes.map(s => `<div class="row-item"><div><b>${esc(pac(s.pac).nome)}</b><div class="muted small">${fmtData(s.data)}</div></div>${badge(s)}</div>`).join('')}
+      </div>
+    </div>`;
+}
+
+function setForm(k, v) {
+  state.form[k] = v;
+  if (k === 'pac') {
+    const p = pac(v);
+    state.form.guia = p && p.mod !== 'particular' && guiaAtiva(v) ? guiaAtiva(v).id : null;
+  }
+  render();
+}
+
+function salvarAtendimento() {
+  const f = state.form, p = pac(f.pac);
+  if (!p) { toast('Selecione o paciente.'); return; }
+  if (p.mod !== 'particular' && !f.guia) { toast('Este paciente não tem autorização ativa. Avise a recepção.'); return; }
+  sessoes.push({
+    id: 'S' + (100 + sessoes.length), pac: p.id, prof: 'p1', data: f.data || HOJE,
+    guia: p.mod === 'particular' ? null : f.guia, ass: 'pendente', glosa: null, fech: null, mod: p.mod, obs: f.obs
+  });
+  state.form = { pac: '', data: HOJE, guia: null, obs: '' };
+  toast(`Atendimento de ${p.nome} registrado. Aguardando assinatura do paciente.`);
+  render();
+}
+
+function vMeus() {
+  const f = state.filtroFisio;
+  const filtros = [['todos', 'Todos'], ['pendente', 'Aguardando assinatura'], ['assinada', 'Aguardando conferência'], ['glosa', 'Glosadas'], ['conf', 'Confirmadas']];
+  const ok = s => {
+    if (f === 'pendente') return s.ass === 'pendente';
+    if (f === 'assinada') return s.ass === 'assinada';
+    if (f === 'glosa') return glosaAtiva(s);
+    if (f === 'conf') return s.ass === 'conferida' && !glosaAtiva(s);
+    return true;
+  };
+  const lista = sessoes.filter(s => s.prof === 'p1').sort(byDataDesc).filter(ok);
+  return `
+    <div class="page-head">
+      <div>
+        <h2>Meus atendimentos</h2>
+        <p class="muted">Acompanhe as sessões que você registrou. Se houver glosa, o motivo aparece aqui para ajudar na regularização.</p>
+      </div>
+    </div>
+    <div class="chips">${filtros.map(([k, t]) => `<button class="chip ${f === k ? 'on' : ''}" onclick="setFiltroFisio('${k}')">${t}</button>`).join('')}</div>
+    <div class="card">
+      ${lista.length ? `
+      <table class="tbl">
+        <thead><tr><th>Data</th><th>Paciente</th><th>Guia</th><th>Situação</th><th>Observação</th></tr></thead>
+        <tbody>
+          ${lista.map(s => `<tr>
+            <td>${fmtData(s.data)}</td><td>${esc(pac(s.pac).nome)}</td>
+            <td>${s.guia ? esc(guiaById(s.guia).num) : '<span class="muted">Particular</span>'}</td>
+            <td>${badge(s)}</td>
+            <td>${glosaAtiva(s) ? `<span class="red-text">${esc(s.glosa.motivo)}. Avise a recepção.</span>` : '<span class="muted">—</span>'}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>` : '<p class="muted">Nenhum atendimento nesta lista.</p>'}
+    </div>`;
+}
+
+function setFiltroFisio(f) { state.filtroFisio = f; render(); }
+function setFiltroGlosa(f) { state.filtroGlosa = f; render(); }
+
+/* ===================== MODAL E TOAST ===================== */
+function openModal(title, body, foot, wide) {
+  $('#mTitle').textContent = title;
+  $('#mBody').innerHTML = body;
+  $('#mFoot').innerHTML = foot || '';
+  $('#modalBox').classList.toggle('wide', !!wide);
+  $('#modal').classList.remove('hidden');
+}
+function closeModal() { $('#modal').classList.add('hidden'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+render();
+</script>
+</body>
+</html>

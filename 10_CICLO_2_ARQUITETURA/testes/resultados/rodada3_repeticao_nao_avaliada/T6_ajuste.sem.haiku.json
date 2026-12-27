@@ -1,0 +1,11 @@
+{
+ "caso": "T6_ajuste",
+ "cond": "sem",
+ "modelo": "haiku",
+ "lidos": [],
+ "seg": 7,
+ "entrada": 1014,
+ "saida": 998,
+ "custo": 0.0009335000000000001,
+ "resposta": "Um botão desabilitado sem explicação parece quebrado, por isso as pessoas acham que travou. O problema é que o sistema não diz o que falta. Você tem algumas opções, e normalmente o melhor é combiná-las.\n\n**1. Deixe o botão sempre clicável e valide ao clicar**\nÉ a mudança mais eficaz. Ao clicar com dados incompletos, o formulário mostra exatamente o que falta. Isso também funciona para leitores de tela, que não percebem bem botões desabilitados.\n\n**2. Mostre os erros perto de cada campo**\nUse mensagens específicas, como \"Informe um e-mail válido\" ou \"A senha precisa ter 8 caracteres\", em vez de só destacar em vermelho.\n\n**3. Leve o foco ao primeiro campo com erro**\nAo tentar salvar, role a tela até o primeiro campo inválido e posicione o cursor nele. Assim a pessoa sabe por onde começar.\n\n**4. Use um resumo de erros no topo (opcional)**\nUm bloco como \"Corrija 3 campos para salvar\" com links para cada campo ajuda em formulários longos.\n\n**5. Valide enquanto a pessoa preenche**\nMostre o erro quando ela sai do campo (evento `blur`), não enquanto ainda digita. Marque como válido assim que estiver certo. Isso reduz a surpresa no final.\n\n**Se você quiser manter o botão desabilitado**, nunca deixe o motivo oculto:\n- Mostre um texto de apoio ao lado do botão: \"Preencha nome e e-mail para continuar\".\n- Ou use `aria-disabled=\"true\"` em vez de `disabled`, mantendo o botão focável para que o clique dispare as mensagens de erro.\n\nExemplo de lógica simples:\n\n```js\nfunction onSubmit(e) {\n  e.preventDefault();\n  const erros = validar(dados); // retorna { campo: \"mensagem\" }\n  if (Object.keys(erros).length > 0) {\n    mostrarErros(erros);\n    focar(Object.keys(erros)[0]); // primeiro campo inválido\n    return;\n  }\n  salvar(dados);\n}\n```\n\n**Resumo:** o botão deve refletir a ação, não bloquear a pessoa. Deixe-o ativo, valide no clique e explique o que falta.\n\nSe quiser, me diga quais campos têm e qual é a stack (React, HTML puro, etc.), e eu adapto o exemplo."
+}

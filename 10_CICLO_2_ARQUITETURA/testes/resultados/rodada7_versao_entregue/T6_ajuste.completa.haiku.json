@@ -1,0 +1,13 @@
+{
+ "caso": "T6_ajuste",
+ "cond": "completa",
+ "modelo": "haiku",
+ "lidos": [
+  "formularios-e-erros.md"
+ ],
+ "seg": 10,
+ "entrada": 12681,
+ "saida": 1455,
+ "custo": 0.00156572,
+ "resposta": "A causa provável é que o botão desabilitado não diz o que falta. Sem explicação, a pessoa lê o cinza como travamento e não sabe onde corrigir.\n\n**O que muda:**\n\n1. **Mantenha o botão Salvar sempre ativo.** Não some com a validação.\n2. **Ao tocar com pendências, não envie.** Leve a pessoa ao primeiro campo com problema, com o foco nele, e diga quantos faltam: \"Faltam 2 campos: E-mail e Telefone.\"\n3. **Mostre o erro junto de cada campo**, com texto e ícone, não só com cor: o que houve e como corrigir (ex.: \"E-mail sem @\").\n4. **Valide ao sair do campo**, nunca enquanto a pessoa ainda digita. Apague o erro assim que ela corrigir.\n5. **Preserve tudo o que ela já digitou.** Nunca limpe o formulário por causa de erro.\n\n**Estados que essa mudança afeta:**\n- **Com pendências:** o clique não envia; leva ao campo e diz quantos faltam.\n- **Enviando:** mostre um indicador logo ao tocar (em cerca de 1 s) e impeça o envio duplo.\n- **Falha de conexão:** diga que o dado não foi salvo e mantenha o formulário preenchido para tentar de novo.\n- **Sucesso:** confirme o que foi salvo e o que vem depois.\n\n**Suposição:** não sei quantos campos são obrigatórios nem se a validação roda só no navegador. Se o servidor também recusar dados, a mensagem de erro precisa existir do lado dele.\n\n**Verificar com pessoas:** peça a 3 ou 4 pessoas que usem o cadastro sem ajuda, e observe se alguém para no botão sem saber por quê. Essa é a forma de confirmar se o problema era esse."
+}

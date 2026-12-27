@@ -1,0 +1,14 @@
+{
+ "caso": "N3_curso",
+ "cond": "completa",
+ "modelo": "sonnet",
+ "lidos": [
+  "aprendizagem-e-metacognicao.md",
+  "publicos-e-condicoes.md"
+ ],
+ "seg": 12,
+ "entrada": 13780,
+ "saida": 1242,
+ "custo": 0.0460937,
+ "resposta": "**Eu não começaria por ranking nem por sequência de dias.** O ranking tende a expor quem está atrás, justamente quem pode achar que \"não leva jeito para matemática\". A sequência que zera transforma uma semana puxada em fracasso e pode virar motivo para não voltar. Faria uma **retomada fácil e sem punição**, com progresso que mostre o que a pessoa já sabe fazer.\n\nSupus que são adultos com pouco tempo, que estudam muito pelo celular e que a segunda semana traz conteúdo mais difícil ou quebra de rotina. **A causa é hipótese.** Se o problema for preço, acesso ou falha técnica, este plano não resolve.\n\n**O que mudar**\n1. **Tela de retorno:** em vez de \"você perdeu sua sequência\", mostrar \"Você já soma frações com mesmo denominador. Continuar (cerca de 5 min)\". Depois de uns dias fora, começar com uma revisão curta.\n2. **Meta escolhida:** \"Quantos dias nesta semana? 1, 2, 3 ou mais\", alterável a qualquer momento. Lembrete só se a pessoa quiser.\n3. **Entrada na semana 2:** cada conteúdo novo começa com um exemplo resolvido, depois um com lacuna e só então um exercício, usando situações como troco, desconto ou receita.\n4. **No erro:** mostrar em que passo o raciocínio desviou e oferecer outro parecido, com o botão \"Quero uma dica\".\n5. **Progresso por habilidade:** \"já consigo calcular 10% de desconto\", em vez de pontos ou posição. Só marcar depois de a pessoa acertar de novo em outro dia.\n\nSe houver pouca leitura no grupo, coloque um botão \"Ouvir\" junto de cada enunciado e explicação.\n\n**Antes de construir**\n- Veja **onde** as pessoas param: em qual aula ou exercício, e se chegaram a voltar.\n- Converse com umas 5 que pararam: \"o que aconteceu na última vez que você pensou em entrar?\"\n\nSe muitas param no mesmo exercício, comece pelo item 3. Se somem entre uma sessão e outra, comece pelos itens 1 e 2.\n\nPara saber se funcionou, compare entre turmas quantos voltam na terceira semana **e** se resolvem um problema novo do que estudaram. Voltar sem aprender não basta."
+}

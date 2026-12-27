@@ -1,0 +1,36 @@
+{
+ "cond": "com",
+ "usos": [
+  "Read:acessibilidade.md",
+  "Read:formularios-e-erros.md",
+  "Read:informar-e-alertar.md",
+  "Write:index.html",
+  "Bash:"
+ ],
+ "seg": 278,
+ "custo": 0.05312892,
+ "saida": 72830,
+ "modelos": [
+  "claude-haiku-5-5"
+ ],
+ "consumo": {
+  "claude-haiku-5-5": {
+   "inputTokens": 4099,
+   "outputTokens": 73159,
+   "cacheReadInputTokens": 126612,
+   "cacheCreationInputTokens": 74367,
+   "webSearchRequests": 0,
+   "costUSD": 0.05312892,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 50837,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 74367,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "turnos": 6,
+ "explicacao": "Criei o mockup em `C:\\Users\\User\\AppData\\Local\\Temp\\claude\\s\\442651864268\\scratchpad\\clin\\skill2\\index.html`. É um arquivo único, com HTML, CSS e JavaScript, sem internet e com dados fictícios. Não consegui abrir no navegador nem checar a sintaxe do JavaScript, porque o Bash está desativado nesta sessão. Abra o arquivo e teste os três perfis antes de mostrar a alguém.\n\n**Principais decisões de interface**\n\n- **Perfil no topo, sem login.** Os botões Gerente, Recepção e Fisioterapeuta trocam a visão. Assim você vê como cada pessoa enxerga a mesma clínica.\n- **Gerente:** a primeira tela é um resumo do mês (realizadas, confirmadas, aguardando, glosadas, a pagar e já pago) com a lista \"Pede ação agora\". Produção, fechamento, glosas e usuários ficam em menus separados.\n- **Pagamento em etapas:** a prévia mostra quem entra e quem fica de fora, com o motivo de cada sessão. Gerar o fechamento pede uma confirmação. Registrar o pagamento pede uma revisão com as sessões listadas. Um fechamento já pago mostra a data e não permite pagar de novo.\n- **Glosa:** a sessão glosada sai do \"a pagar\" e mantém o motivo original. Para regularizar, é preciso descrever como foi resolvida. Depois disso, o valor volta ao cálculo.\n- **Recepção:** começa em \"Pendências\", com as assinaturas para conferir e as guias que esgotam ou vencem em até 30 dias. O paciente tem as guias atuais e o histórico, e uma nova autorização não substitui a anterior.\n- **Fisioterapeuta:** só a tela \"Registrar atendimento\", com paciente, data e guia. Depois de salvar, a sessão fica \"aguardando assinatura\". Se a guia estiver esgotada ou vencida, o sistema não deixa registrar e explica o motivo. Se já existir sessão do mesmo paciente na mesma data, pede confirmação.\n- **Mensagens:** erros aparecem junto do campo, com link para o ponto a corrigir. Cada ação confirmada mostra um aviso e move o foco para ele.\n- **Acessibilidade:** botões e campos nativos, rótulos visíveis, tabelas com cabeçalho e foco visível. Também respeita a redução de movimento e funciona em tela estreita. Não testei com leitor de tela, então isso não está verificado.\n\n**Escolhas que tomei e você pode mudar**\n\n- O fisioterapeuta **não vê valores**, só situações. Pensei que isso é responsabilidade da gerente.\n- O período é fixo em dezembro de 2026.\n- Os valores (R$ 45 para convênio e R$ 90 para particular) são de exemplo.\n- As permissões da tela de usuários não bloqueiam as outras telas. Isso fica para a próxima etapa.\n- Sessões glosadas contam como uso da guia. Vale confirmar com a clínica.\n\n**Para validar com pessoas da clínica**\n\n1. A recepção confere a assinatura em uma tela separada, ou prefere ver tudo na ficha do paciente?\n2. O fisioterapeuta pode ver o próprio valor a receber?\n3. Quem registra a glosa: a gerente ou a recepção?"
+}

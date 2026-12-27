@@ -1,0 +1,11 @@
+{
+ "caso": "T6_ajuste",
+ "cond": "completa",
+ "modelo": "haiku",
+ "lidos": [],
+ "seg": 11,
+ "entrada": 5553,
+ "saida": 1684,
+ "custo": 0.00196422,
+ "resposta": "**Causa provável:** o botão desabilitado não diz o que falta. Para a pessoa, parece que o sistema travou.\n\n**Mudança:** deixe o Salvar sempre clicável. Ao clicar com algo errado, não envie. Em vez disso:\n- Foque no primeiro campo com problema.\n- Escreva a mensagem junto ao campo, dizendo o que corrigir (ex.: \"Informe um e-mail válido, como nome@dominio.com\"), e não apenas \"campo inválido\".\n- Mostre um resumo perto do botão: \"Faltam 2 campos: CPF e telefone.\"\n\nSe a equipe insistir em desabilitar o botão, use `aria-disabled` em vez de `disabled`, para que ele continue focável e leia o motivo ao ser acionado. Mesmo assim, o resumo continua necessário.\n\n**Estados que mudam:**\n- **Campo obrigatório vazio ao salvar:** erro no campo, foco nele e resumo.\n- **Formato errado:** mensagem específica, que some assim que o campo for corrigido. Valide ao sair do campo, não a cada tecla.\n- **Enviando:** o botão mostra \"Salvando…\" com indicador e fica bloqueado só durante o envio, para evitar duplicidade.\n- **Falha de conexão ou erro do servidor:** o botão volta a funcionar e os dados digitados são preservados.\n- **Sucesso:** confirmação clara do que foi salvo.\n\n**Verificar com pessoas:** peça a 3 ou 4 pessoas que usem o formulário com um campo errado de propósito. Pergunte o que elas acham que falta e o que fariam em seguida. Se nenhuma souber dizer, a mensagem ainda não está clara."
+}

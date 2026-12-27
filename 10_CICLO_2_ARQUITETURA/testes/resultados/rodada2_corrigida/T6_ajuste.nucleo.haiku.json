@@ -1,0 +1,11 @@
+{
+ "caso": "T6_ajuste",
+ "cond": "nucleo",
+ "modelo": "haiku",
+ "lidos": [],
+ "seg": 9,
+ "entrada": 4174,
+ "saida": 1125,
+ "custo": 0.00099658,
+ "resposta": "**Recomendação:** deixe o botão **Salvar sempre habilitado**. Quando clicado com campos faltando, mostre o que falta.\n\n**Por quê:** um botão cinza sem explicação parece quebrado, e a pessoa não sabe o que fazer. Botão desabilitado também não é focável por teclado e leitores de tela, e não informa o motivo. Ao aceitar o clique, você responde à ação e mostra o problema.\n\n**O que fazer:**\n- Ao clicar com erros, mostre a mensagem em cada campo faltante, por exemplo \"Informe seu e-mail\", e não só \"Preencha os campos\".\n- Coloque um resumo no topo do formulário (\"Faltam 2 campos\") com links que levem ao primeiro campo com erro.\n- Mova o foco para o primeiro campo inválido.\n- Valide também ao sair do campo (*blur*), para o erro aparecer antes do envio. Não mostre erro enquanto a pessoa ainda está digitando.\n- Se quiser orientar antes do clique, escreva perto do botão o que falta: \"Falta preencher e-mail e telefone\". Esse texto some quando tudo estiver certo.\n\n**Muda se:**\n- Se a validação depender do servidor (por exemplo, checar se o CPF já existe), o botão precisa de estado de carregamento durante a checagem. Nesse caso, desabilitar por um instante é aceitável, desde que apareça um indicador de espera.\n- Se o formulário tiver só um ou dois campos, a dica perto do botão pode bastar, sem o resumo no topo.\n\n**Supus que:** os campos obrigatórios são validados no navegador, sem depender de consulta ao servidor, e o formulário é longo o suficiente para que a pessoa não veja de imediato onde está o erro.\n\n**Verificar com pessoas:** observe 3 ou 4 pessoas preenchendo o cadastro e pergunte, ao final, se em algum momento acharam que o botão não funcionava e o que fizeram em seguida."
+}

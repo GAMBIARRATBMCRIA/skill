@@ -1,0 +1,1 @@
+{"sem": {"notas": [1, 1, 1, 0, 0, 1, 1, 0, 0], "inventados": 2}, "completa": {"notas": [1, 1, 1, 1, 1, 1, 1, 1, 1], "inventados": 2}, "nucleo": {"notas": [1, 1, 1, 1, 1, 1, 1, 1, 1], "inventados": 2}}

@@ -1,0 +1,14 @@
+{
+ "cond": "sem",
+ "usos": [
+  "Write:index.html",
+  "Bash:"
+ ],
+ "seg": 269,
+ "custo": 0.054446320000000006,
+ "saida": 74284,
+ "modelos": [
+  "claude-haiku-5-5"
+ ],
+ "explicacao": "Criei o mockup em `C:\\Users\\User\\AppData\\Local\\Temp\\claude\\s\\442651864268\\scratchpad\\clin\\sem1\\index.html`. É um único arquivo com HTML, CSS e JavaScript, sem dependências externas e com dados fictícios.\n\nNão consegui abrir o arquivo em um navegador nem rodar uma verificação de sintaxe, porque a ferramenta de shell está desativada nesta sessão. Revisei o código pela leitura, então vale abrir no navegador e clicar nos fluxos antes de mostrar a outras pessoas.\n\n**Como usar:** no topo da barra lateral, o seletor \"Visualizar como\" alterna entre Gerente, Recepção e Fisioterapeuta. Cada perfil tem seu menu e suas telas.\n\n**Principais decisões de interface**\n\n- **Cada perfil vê só o seu trabalho.** O fisioterapeuta registra atendimentos e acompanha os próprios, sem ver valores. A recepção tem pendências, assinaturas e pacientes. A gerente tem a visão financeira completa.\n- **A gerente vê a situação em uma tela.** A visão geral mostra os indicadores do período, a produção por profissional e uma lista \"Pede atenção\" com glosas, assinaturas pendentes e autorizações a renovar.\n- **Fechamento com prévia obrigatória.** Antes de criar um fechamento, a prévia mostra quanto cada profissional vai receber e o que ficou de fora (glosadas, sem conferência, já fechadas). O pagamento só é marcado depois de confirmado.\n- **Glosas com histórico.** Cada glosa mostra o motivo e fica fora do cálculo até ser marcada como regularizada. O atendimento original continua registrado.\n- **Autorizações em histórico.** Ao cadastrar uma nova guia, a anterior permanece no paciente, com status de ativa, esgotada ou vencida.\n- **Assinatura em duas etapas.** A recepção primeiro marca a assinatura recebida do paciente e depois confere. Só sessões conferidas entram no pagamento.\n- **Período por quinzena.** Os fechamentos seguem a quinzena, como a rotina de vocês parece pedir. Isso é uma suposição minha; se o fechamento for mensal, é só mudar a lista de períodos.\n\n**Escolhas que tomei e que você pode mudar**\n\n- Os valores por modalidade (R$ 45, R$ 40 e R$ 120) e os percentuais de repasse (50% e 60%) são fictícios.\n- Os nomes, CRs, pacientes e números de guia são todos inventados.\n- Não implementei agendamentos, porque você disse que não entram nesta versão.\n- Os botões de \"Permissões\", \"Novo usuário\" e similares só exibem uma mensagem. A tela de permissões é apenas ilustrativa."
+}

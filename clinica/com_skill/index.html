@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmonia Fisioterapia - Administração (mockup)</title>
+<style>
+:root{
+  --bg:#f5f7f6; --card:#fff; --ink:#1d2b28; --muted:#4f5f5b; --line:#d5dedb;
+  --brand:#1f6f5c; --brand-soft:#e3f1ec;
+  --warn:#8a5a00; --warn-soft:#fff4d6;
+  --danger:#a12a2a; --danger-soft:#fbe4e4;
+  --ok:#1d6b35; --ok-soft:#e2f4e8;
+  --info:#1d4f7a; --info-soft:#e1edf8;
+  --focus:#0b4a9c;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;color:var(--ink);background:var(--bg)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:30}
+header.top{background:var(--brand);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header.top h1{font-size:1.25rem;margin:0}
+.roles{display:flex;gap:6px;flex-wrap:wrap}
+.roles button{background:transparent;color:#fff;border:2px solid #fff;border-radius:999px;padding:6px 14px;min-height:40px;font:inherit;cursor:pointer}
+.roles button[aria-pressed="true"]{background:#fff;color:var(--brand);font-weight:700}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 80px)}
+nav.side{background:#fff;border-right:1px solid var(--line);padding:16px 10px}
+nav.side button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;min-height:44px;font:inherit;color:var(--ink);cursor:pointer}
+nav.side button:hover{background:var(--brand-soft)}
+nav.side button[aria-current="page"]{background:var(--brand-soft);font-weight:700;color:var(--brand)}
+main{padding:20px;min-width:0}
+main:focus{outline:none}
+h2{font-size:1.4rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.hint{color:var(--muted);font-size:.9rem;margin:4px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card .n{font-size:1.5rem;font-weight:700}
+.card .l{color:var(--muted);font-size:.95rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.panel h3{margin:0 0 10px;font-size:1.05rem}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.num{text-align:right;white-space:nowrap}
+.tbl-wrap{overflow-x:auto}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.85rem;font-weight:600;white-space:nowrap}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-warn{background:var(--warn-soft);color:var(--warn)}
+.b-danger{background:var(--danger-soft);color:var(--danger)}
+.b-info{background:var(--info-soft);color:var(--info)}
+.b-mute{background:#e9ecea;color:var(--muted)}
+.btn{font:inherit;min-height:40px;padding:8px 14px;border-radius:8px;border:2px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer;font-weight:600}
+.btn.sec{background:#fff;color:var(--brand)}
+.btn.danger{background:var(--danger);border-color:var(--danger)}
+.btn.small{min-height:36px;padding:4px 10px;font-size:.9rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+label{display:block;font-weight:600;margin-bottom:4px}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid #7b8a86;border-radius:6px;min-height:40px;background:#fff;color:var(--ink);width:100%}
+.field{margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:12px 0}
+.chk input{width:auto;min-height:auto;margin-top:4px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:600;padding:6px 0}
+.alert-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:#fff}
+dialog{border:0;border-radius:12px;padding:0;max-width:520px;width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.dlg-body{padding:20px}
+.dlg-body h2{font-size:1.2rem}
+.dlg-foot{padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;max-width:calc(100% - 32px);z-index:20}
+.toast:empty{display:none}
+@media (max-width:760px){
+  .layout{grid-template-columns:1fr}
+  nav.side{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto}
+  nav.side button{width:auto;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top">
+  <div>
+    <h1>Harmonia Fisioterapia</h1>
+    <p class="hint" style="color:#e4f2ee;margin:0">Mockup navegável · dados fictícios · hoje: 27/12/2026</p>
+  </div>
+  <div class="roles" role="group" aria-label="Trocar de perfil">
+    <button type="button" data-role="gerente" aria-pressed="true">Gerente</button>
+    <button type="button" data-role="recepcao" aria-pressed="false">Recepção</button>
+    <button type="button" data-role="fisio" aria-pressed="false">Fisioterapeuta</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side" aria-label="Menu principal" id="menu"></nav>
+  <main id="conteudo" tabindex="-1"></main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dlg-body"><h2 id="dlg-t"></h2><div id="dlg-c"></div></div>
+  <div class="dlg-foot" id="dlg-f"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- utilidades ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = v => Number(v).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+const dBR = iso => iso ? iso.split('-').reverse().join('/') : '—';
+const HOJE = '2026-12-27';
+const CUR = 't1'; // profissional logada no perfil fisioterapeuta
+
+/* ---------- dados fictícios ---------- */
+const modal = {
+  part: {nome:'Particular',       tipo:'particular', valor:150, pct:0.60},
+  vida: {nome:'Plano Vida Saúde', tipo:'convenio',   valor:85,  pct:0.45},
+  bem:  {nome:'Bem Estar Saúde',  tipo:'convenio',   valor:80,  pct:0.45}
+};
+const terap = [
+  {id:'t1', nome:'Mariana Lopes'},
+  {id:'t2', nome:'Rafael Tavares'},
+  {id:'t3', nome:'Juliana Costa'}
+];
+const pacientes = [
+  {id:'p1', nome:'Carlos Menezes', tel:'(11) 91234-0001', mod:'vida'},
+  {id:'p2', nome:'Helena Duarte',  tel:'(11) 91234-0002', mod:'part'},
+  {id:'p3', nome:'Joaquim Prado',  tel:'(11) 91234-0003', mod:'vida'},
+  {id:'p4', nome:'Luiza Ferraz',   tel:'(11) 91234-0004', mod:'bem'},
+  {id:'p5', nome:'Pedro Alves',    tel:'',                mod:'part'},
+  {id:'p6', nome:'Sônia Ramos',    tel:'(11) 91234-0006', mod:'bem'}
+];
+// Guias: a anterior (g2) fica no histórico mesmo vencida
+const guias = [
+  {id:'g1', pac:'p1', cod:'VS-448120', autor:10, usadas:6,  validade:'2027-02-28'},
+  {id:'g2', pac:'p3', cod:'VS-391877', autor:10, usadas:10, validade:'2026-12-20'},
+  {id:'g3', pac:'p3', cod:'VS-402315', autor:12, usadas:3,  validade:'2027-03-31'},
+  {id:'g4', pac:'p4', cod:'BE-77201',  autor:8,  usadas:8,  validade:'2027-01-15'},
+  {id:'g5', pac:'p6', cod:'BE-78004',  autor:10, usadas:4,  validade:'2027-01-31'}
+];
+const MOTIVOS = [
+  'Código de procedimento divergente da guia',
+  'Guia sem saldo na data do atendimento',
+  'Assinatura do paciente ausente no lote',
+  'Carteirinha com validade expirada'
+];
+// Fechamentos: FE1 é histórico (pago); FE2 aguarda pagamento
+const fechs = [
+  {id:'FE1', periodo:'01/11 a 30/11/2026', status:'pago', total:9840, qtd:64, criado:'2026-12-02', pagoEm:'2026-12-05'},
+  {id:'FE2', periodo:'01/12 a 15/12/2026', ini:'2026-12-01', fim:'2026-12-15', status:'aguardando', criado:'2026-12-16', pagoEm:null}
+];
+const PAGAVEL = ['aceita', 'confirmada', 'regularizada'];
+const ST = {
+  assinatura:  ['Aguardando assinatura do paciente', 'b-warn'],
+  enviada:     ['Enviada ao convênio, sem retorno',  'b-info'],
+  aceita:      ['Aceita pelo convênio',              'b-ok'],
+  confirmada:  ['Confirmada',                        'b-ok'],
+  glosada:     ['Glosada',                           'b-danger'],
+  regularizada:['Regularizada',                      'b-ok']
+};
+
+/* ---------- geração determinística de sessões (dezembro) ---------- */
+let seed = 20261227;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+let nid = 0;
+const sessoes = [];
+for (let d = 1; d <= 27; d++) {
+  if (new Date(2026, 11, d).getDay() === 0) continue; // sem domingo
+  const data = `2026-12-${String(d).padStart(2, '0')}`;
+  terap.forEach(t => {
+    const n = (rnd() < 0.7 ? 1 : 0) + (rnd() < 0.4 ? 1 : 0);
+    for (let k = 0; k < n; k++) {
+      const p = pacientes[Math.floor(rnd() * pacientes.length)];
+      const g = p.mod === 'part' ? null : guias.filter(x => x.pac === p.id && x.usadas < x.autor && x.validade >= HOJE).pop();
+      if (p.mod !== 'part' && !g) continue;
+      const m = modal[p.mod];
+      let st;
+      if (d >= 26 || (d >= 23 && rnd() < 0.15)) st = 'assinatura';
+      else if (m.tipo === 'particular') st = 'confirmada';
+      else if (d >= 22 && rnd() < 0.5) st = 'enviada';
+      else { const r = rnd(); st = r < 0.75 ? 'aceita' : r < 0.9 ? 'glosada' : 'regularizada'; }
+      const s = {id:'s' + (++nid), data, pac:p.id, terap:t.id, guia:g ? g.id : null, mod:p.mod,
+                 valor:m.valor, repasse:Math.round(m.valor * m.pct * 100) / 100,
+                 st, fech:null, glosa:null, reg:null};
+      if (st === 'glosada' || st === 'regularizada') s.glosa = {motivo: MOTIVOS[Math.floor(rnd() * MOTIVOS.length)], data};
+      if (st === 'regularizada') s.reg = {nota:'Guia reenviada com código corrigido', data};
+      if (g) g.usadas++;
+      sessoes.push(s);
+    }
+  });
+}
+// Sessões até 15/12 já aceitas/confirmadas entram no FE2 (aguardando pagamento)
+sessoes.forEach(s => { if (s.data <= '2026-12-15' && PAGAVEL.includes(s.st)) s.fech = 'FE2'; });
+fechs[1].total = undefined; // calculado a partir das sessões
+
+/* ---------- regras e consultas ---------- */
+const nomeP = id => pacientes.find(p => p.id === id)?.nome ?? '—';
+const nomeT = id => terap.find(t => t.id === id)?.nome ?? '—';
+const fechById = id => fechs.find(f => f.id === id);
+const fechTotal = f => f.total ?? sessoes.filter(s => s.fech === f.id).reduce((a, s) => a + s.repasse, 0);
+const pagavel = s => PAGAVEL.includes(s.st) && !s.fech;
+const sessoesPeriodo = (ini, fim, t) => sessoes.filter(s => s.data >= ini && s.data <= fim && (t === 'all' || s.terap === t));
+const gStatus = g => g.validade < HOJE ? ['Vencida', 'b-danger']
+                  : g.usadas >= g.autor ? ['Sessões esgotadas', 'b-warn'] : ['Ativa', 'b-ok'];
+const guiaAtiva = pid => guias.filter(g => g.pac === pid && gStatus(g)[0] === 'Ativa').pop();
+const pendPac = p => {
+  const r = [];
+  if (!p.tel) r.push('Sem telefone');
+  if (p.mod !== 'part' && !guiaAtiva(p.id)) r.push('Sem guia ativa');
+  return r;
+};
+const motivoFora = s => s.fech ? 'Já está no fechamento ' + fechById(s.fech).periodo
+  : ({assinatura:'Aguardando assinatura do paciente', enviada:'Enviada ao convênio, sem retorno ainda',
+      glosada:'Glosada: só entra depois de regularizada'}[s.st] || 'Fora do pagamento');
+const badge = st => `<span class="badge ${ST[st][1]}">${ST[st][0]}</span>`;
+
+/* ---------- componentes de tela ---------- */
+function tabela(cols, linhas, vazio = 'Nenhum registro.') {
+  if (!linhas.length) return `<p class="hint">${vazio}</p>`;
+  const th = cols.map(([l, c]) => `<th scope="col" class="${c || ''}">${l}</th>`).join('');
+  const tr = linhas.map(r => `<tr>${r.map((x, i) => `<td class="${cols[i][1] || ''}">${x}</td>`).join('')}</tr>`).join('');
+  return `<div class="tbl-wrap"><table><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div>`;
+}
+const cards = arr => `<div class="cards">${arr.map(([n, l]) => `<div class="card"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('')}</div>`;
+const btnNav = (v, label, pac) => `<button type="button" class="btn sec small" data-act="nav" data-v="${v}"${pac ? ` data-pac="${pac}"` : ''}>${label}</button>`;
+function alertas(al) {
+  if (!al.length) return '<p class="hint">Nenhuma pendência no momento.</p>';
+  return al.map(([cls, rot, txt, btn]) =>
+    `<div class="alert-item"><span class="badge ${cls}">${rot}</span><div style="flex:1;min-width:200px">${txt}</div>${btn || ''}</div>`).join('');
+}
+
+/* ---------- telas por perfil ---------- */
+const V = {};
+
+// GERENTE
+V['gerente:visao'] = () => {
+  const liberado = sessoes.filter(pagavel).reduce((a, s) => a + s.repasse, 0);
+  const emFech = sessoes.filter(s => s.fech && fechById(s.fech).status === 'aguardando').reduce((a, s) => a + s.repasse, 0);
+  const glosas = sessoes.filter(s => s.st === 'glosada');
+  const assin = sessoes.filter(s => s.st === 'assinatura');
+  const semGuia = pacientes.filter(p => p.mod !== 'part' && !guiaAtiva(p.id));
+  const linhas = terap.map(t => {
+    const ss = sessoes.filter(s => s.terap === t.id);
+    const c = st => ss.filter(s => s.st === st).length;
+    return [esc(t.nome), ss.length, c('assinatura'), c('enviada'), c('glosada'),
+            brl(ss.filter(pagavel).reduce((a, s) => a + s.repasse, 0)),
+            brl(ss.filter(s => s.fech).reduce((a, s) => a + s.repasse, 0))];
+  });
+  const al = [];
+  if (glosas.length) al.push(['b-danger', 'Pendência', `${glosas.length} sessões glosadas. Elas não entram no pagamento até serem regularizadas.`, btnNav('glosas', 'Ver glosas')]);
+  semGuia.forEach(p => al.push(['b-warn', 'Atenção', `${esc(p.nome)} está sem guia ativa. A recepção precisa registrar a nova autorização.`, '']));
+  fechs.filter(f => f.status === 'aguardando').forEach(f =>
+    al.push(['b-info', 'Informação', `Fechamento ${esc(f.periodo)} aguarda pagamento: ${brl(fechTotal(f))}.`, btnNav('fechamentos', 'Ver fechamentos')]));
+  return `<h2>Visão geral</h2>
+    <p class="sub">Dezembro de 2026. O que precisa de decisão aparece em Pendências.</p>
+    ${cards([
+      [sessoes.length, 'Sessões realizadas'],
+      [brl(liberado), 'Liberado para pagamento'],
+      [brl(emFech), 'Em fechamento, aguardando pagamento'],
+      [glosas.length, 'Glosadas, fora do pagamento'],
+      [assin.length, 'Aguardando assinatura do paciente']])}
+    <section class="panel"><h3>Pendências</h3>${alertas(al)}</section>
+    <section class="panel"><h3>Produção por profissional</h3>
+      ${tabela([['Profissional'], ['Realizadas', 'num'], ['Assinatura', 'num'], ['Com convênio', 'num'],
+                ['Glosadas', 'num'], ['Liberado', 'num'], ['Em fechamento', 'num']], linhas)}
+    </section>`;
+};
+
+V['gerente:fechamento'] = () => {
+  const fp = state.fp;
+  const ss = sessoesPeriodo(fp.ini, fp.fim, fp.t);
+  const pay = ss.filter(pagavel);
+  const fora = ss.filter(s => !pagavel(s));
+  const total = pay.reduce((a, s) => a + s.repasse, 0);
+  const opts = terap.map(t => `<option value="${t.id}" ${fp.t === t.id ? 'selected' : ''}>${esc(t.nome)}</option>`).join('');
+  const porT = terap.map(t => {
+    const x = pay.filter(s => s.terap === t.id);
+    return [esc(t.nome), x.length, brl(x.reduce((a, s) => a + s.repasse, 0))];
+  }).filter(r => r[1] > 0);
+  return `<h2>Produção e fechamento</h2>
+    <p class="sub">Escolha o período e confira a prévia antes de criar o fechamento.</p>
+    <form class="panel" data-form="fech-prev">
+      <h3>Período e profissional</h3>
+      <div class="grid2">
+        <div class="field"><label for="f-ini">Data inicial</label><input type="date" id="f-ini" name="ini" value="${fp.ini}" required></div>
+        <div class="field"><label for="f-fim">Data final</label><input type="date" id="f-fim" name="fim" value="${fp.fim}" required></div>
+        <div class="field"><label for="f-t">Profissional</label><select id="f-t" name="t"><option value="all">Todos</option>${opts}</select></div>
+      </div>
+      <button class="btn" type="submit">Atualizar prévia</button>
+    </form>
+    ${cards([[pay.length, 'Atendimentos a pagar'], [brl(total), 'Valor a pagar'], [fora.length, 'Ficam de fora'], ])}
+    <section class="panel"><h3>Prévia por profissional</h3>
+      ${tabela([['Profissional'], ['Atendimentos', 'num'], ['A pagar', 'num']], porT, 'Nenhum atendimento liberado neste período.')}
+    </section>
+    <section class="panel"><h3>Ficam de fora desta prévia</h3>
+      ${tabela([['Data'], ['Profissional'], ['Paciente'], ['Situação'], ['Motivo']],
+        fora.map(s => [dBR(s.data), esc(nomeT(s.terap)), esc(nomeP(s.pac)),
+          s.fech ? '<span class="badge b-mute">Em fechamento</span>' : badge(s.st), esc(motivoFora(s))]),
+        'Nenhum atendimento de fora neste período.')}
+    </section>
+    <div class="row"><button type="button" class="btn" data-act="fech-criar" ${pay.length ? '' : 'disabled'}>Criar fechamento com ${pay.length} atendimentos</button></div>`;
+};
+
+V['gerente:glosas'] = () => {
+  const f = state.gf;
+  const lista = sessoes.filter(s => s.glosa && (f === 'todas' || (f === 'abertas' ? s.st === 'glosada' : s.st === 'regularizada')));
+  const enviadas = sessoes.filter(s => s.st === 'enviada');
+  return `<h2>Glosas e retorno dos convênios</h2>
+    <p class="sub">A glosa fica registrada com o motivo original. A regularização é acrescentada ao histórico.</p>
+    <section class="panel"><h3>Retorno pendente do convênio</h3>
+      ${tabela([['Data'], ['Profissional'], ['Paciente'], ['Retorno do convênio']],
+        enviadas.map(s => [dBR(s.data), esc(nomeT(s.terap)), esc(nomeP(s.pac)),
+          `<button type="button" class="btn small" data-act="ret-ok" data-id="${s.id}" aria-label="Aceita: ${esc(nomeP(s.pac))}, ${dBR(s.data)}">Aceita</button>
+           <button type="button" class="btn sec small" data-act="ret-gl" data-id="${s.id}" aria-label="Glosada: ${esc(nomeP(s.pac))}, ${dBR(s.data)}">Glosada</button>`]),
+        'Nenhuma sessão aguardando retorno.')}
+    </section>
+    <div class="field" style="max-width:300px"><label for="gf">Mostrar</label>
+      <select id="gf">
+        <option value="abertas" ${f === 'abertas' ? 'selected' : ''}>Glosas abertas</option>
+        <option value="regularizadas" ${f === 'regularizadas' ? 'selected' : ''}>Regularizadas</option>
+        <option value="todas" ${f === 'todas' ? 'selected' : ''}>Todas</option>
+      </select></div>
+    <section class="panel">
+      ${tabela([['Data'], ['Profissional'], ['Paciente'], ['Valor', 'num'], ['Motivo do convênio'], ['Situação'], ['Ação']],
+        lista.map(s => [dBR(s.data), esc(nomeT(s.terap)), esc(nomeP(s.pac)), brl(s.valor), esc(s.glosa.motivo),
+          s.st === 'glosada' ? '<span class="badge b-danger">Aberta: sem pagamento</span>'
+            : `<span class="badge b-ok">Regularizada em ${dBR(s.reg.data)}</span><br><span class="hint">${esc(s.reg.nota)}</span>`,
+          s.st === 'glosada' ? `<button type="button" class="btn small" data-act="glosa-reg" data-id="${s.id}">Registrar regularização</button>` : '—']),
+        'Nenhuma glosa neste filtro.')}
+    </section>`;
+};
+
+V['gerente:fechamentos'] = () => `<h2>Fechamentos e pagamentos</h2>
+  <p class="sub">Histórico de todos os fechamentos, com o que já foi pago.</p>` +
+  fechs.slice().reverse().map(f => {
+    const ss = sessoes.filter(s => s.fech === f.id);
+    const total = fechTotal(f);
+    const qtd = f.qtd ?? ss.length;
+    const st = f.status === 'pago' ? `<span class="badge b-ok">Pago em ${dBR(f.pagoEm)}</span>`
+      : f.status === 'cancelado' ? '<span class="badge b-mute">Cancelado</span>'
+      : '<span class="badge b-warn">Aguardando pagamento</span>';
+    const acoes = f.status === 'aguardando'
+      ? `<button type="button" class="btn small" data-act="pagar" data-id="${f.id}">Marcar como pago</button>
+         <button type="button" class="btn sec small" data-act="fech-cancelar" data-id="${f.id}">Cancelar fechamento</button>` : '';
+    return `<section class="panel"><h3>${esc(f.periodo)} · ${f.id}</h3>
+      <p>${st}</p>
+      <p><strong>${qtd} atendimentos</strong> · total ${brl(total)} · criado em ${dBR(f.criado)}</p>
+      <div class="row">${acoes}</div>
+      ${ss.length ? `<details><summary>Ver atendimentos (${ss.length})</summary>
+        ${tabela([['Data'], ['Profissional'], ['Paciente'], ['Repasse', 'num']],
+          ss.map(s => [dBR(s.data), esc(nomeT(s.terap)), esc(nomeP(s.pac)), brl(s.repasse)]))}</details>` : ''}
+    </section>`;
+  }).join('');
+
+V['gerente:usuarios'] = () => `<h2>Usuários e permissões</h2>
+  <p class="sub">Quem acessa o sistema e o que cada perfil enxerga. Nesta versão, as permissões são ilustrativas.</p>
+  <section class="panel">${tabela([['Pessoa'], ['Perfil'], ['Enxerga'], ['Não enxerga']], [
+    ['Renata Souza', 'Gerente', 'Tudo: produção, glosas, fechamentos e usuários', '—'],
+    ['Bruna Lima', 'Recepção', 'Cadastros, autorizações e assinaturas', 'Valores, fechamentos e repasses'],
+    ['Mariana Lopes', 'Fisioterapeuta', 'Os próprios atendimentos e pendências de assinatura', 'Valores de outros profissionais e cadastros']
+  ])}</section>`;
+
+// RECEPÇÃO
+V['recepcao:inicio'] = () => {
+  const assin = sessoes.filter(s => s.st === 'assinatura');
+  const semGuia = pacientes.filter(p => p.mod !== 'part' && !guiaAtiva(p.id));
+  const semTel = pacientes.filter(p => !p.tel);
+  const hoje = sessoes.filter(s => s.data === HOJE);
+  const al = [];
+  if (assin.length) al.push(['b-warn', 'Ação', `${assin.length} atendimentos aguardam a assinatura do paciente. Confirme para liberar.`, btnNav('assinaturas', 'Conferir assinaturas')]);
+  semGuia.forEach(p => al.push(['b-danger', 'Pendência', `${esc(p.nome)}: sem guia ativa. Registre a nova autorização.`, btnNav('autorizacoes', 'Abrir autorizações')]));
+  semTel.forEach(p => al.push(['b-warn', 'Cadastro', `${esc(p.nome)}: falta o telefone.`, btnNav('pacientes', 'Completar cadastro', p.id)]));
+  return `<h2>Início</h2>
+    <p class="sub">O que precisa da recepção hoje.</p>
+    ${cards([[assin.length, 'Assinaturas a conferir'], [semGuia.length, 'Pacientes sem guia ativa'], [semTel.length, 'Cadastros incompletos']])}
+    <section class="panel"><h3>Fazer agora</h3>${alertas(al)}</section>
+    <section class="panel"><h3>Atendimentos de hoje (27/12/2026)</h3>
+      ${tabela([['Paciente'], ['Profissional'], ['Atendimento'], ['Situação']],
+        hoje.map(s => [esc(nomeP(s.pac)), esc(nomeT(s.terap)), modal[s.mod].nome, badge(s.st)]),
+        'Nenhum atendimento registrado hoje.')}
+    </section>`;
+};
+
+V['recepcao:assinaturas'] = () => {
+  const ss = sessoes.filter(s => s.st === 'assinatura').sort((a, b) => a.data < b.data ? -1 : 1);
+  return `<h2>Assinaturas a conferir</h2>
+    <p class="sub">Confira se o paciente assinou o registro e se o nome e a data batem com a sessão. Depois, marque como conferida.</p>
+    <section class="panel">
+      ${tabela([['Data'], ['Paciente'], ['Profissional'], ['Atendimento'], ['Ação']],
+        ss.map(s => [dBR(s.data), esc(nomeP(s.pac)), esc(nomeT(s.terap)), modal[s.mod].nome,
+          `<button type="button" class="btn small" data-act="sign" data-id="${s.id}" aria-label="Assinatura conferida: ${esc(nomeP(s.pac))}, ${dBR(s.data)}">Assinatura conferida</button>`]),
+        'Nenhuma assinatura pendente. Tudo em dia.')}
+    </section>`;
+};
+
+function listaPac() {
+  const q = (state.busca || '').toLowerCase().trim();
+  const ps = pacientes.filter(p => p.nome.toLowerCase().includes(q));
+  return tabela([['Nome'], ['Modalidade'], ['Pendências'], ['Ação']], ps.map(p => {
+    const pend = pendPac(p);
+    return [esc(p.nome), modal[p.mod].nome,
+      pend.length ? pend.map(x => `<span class="badge b-warn">${x}</span>`).join(' ') : '<span class="badge b-ok">Em dia</span>',
+      `<button type="button" class="btn sec small" data-act="pac-sel" data-id="${p.id}" aria-label="Abrir cadastro de ${esc(p.nome)}">Abrir</button>`];
+  }), 'Nenhum paciente encontrado.');
+}
+
+V['recepcao:pacientes'] = () => {
+  const novo = state.pacSel === 'novo';
+  const p = novo ? null : (pacientes.find(x => x.id === state.pacSel) || pacientes[0]);
+  const opts = Object.entries(modal).map(([k, m]) => `<option value="${k}" ${p && p.mod === k ? 'selected' : ''}>${m.nome}</option>`).join('');
+  return `<h2>Pacientes</h2>
+    <p class="sub">Busque pelo nome ou escolha um paciente da lista. Pendências aparecem marcadas.</p>
+    <div class="row" style="margin:0 0 12px"><button type="button" class="btn" data-act="pac-novo">Novo paciente</button></div>
+    <div class="split">
+      <section class="panel" aria-label="Lista de pacientes">
+        <div class="field"><label for="busca">Buscar por nome</label><input id="busca" type="search" value="${esc(state.busca || '')}" autocomplete="off"></div>
+        <div id="lista-pac">${listaPac()}</div>
+      </section>
+      <section class="panel">
+        <h3>${novo ? 'Novo cadastro' : 'Cadastro de ' + esc(p.nome)}</h3>
+        <form data-form="paciente" data-id="${novo ? '' : p.id}">
+          <div class="field"><label for="c-nome">Nome completo</label><input id="c-nome" name="nome" required value="${novo ? '' : esc(p.nome)}"></div>
+          <div class="field"><label for="c-tel">Telefone</label><input id="c-tel" name="tel" type="tel" autocomplete="tel" value="${novo ? '' : esc(p.tel)}"><p class="hint">Use o telefone que o paciente atende.</p></div>
+          <div class="field"><label for="c-mod">Modalidade de atendimento</label><select id="c-mod" name="mod">${opts}</select><p class="hint">Convênio exige guia ativa para registrar sessões.</p></div>
+          <button class="btn" type="submit">${novo ? 'Cadastrar paciente' : 'Salvar alterações'}</button>
+        </form>
+      </section>
+    </div>`;
+};
+
+V['recepcao:autorizacoes'] = () => {
+  const ord = guias.slice().sort((a, b) => nomeP(a.pac).localeCompare(nomeP(b.pac), 'pt-BR'));
+  const convs = pacientes.filter(p => p.mod !== 'part');
+  return `<h2>Autorizações e guias</h2>
+    <p class="sub">Toda guia fica registrada. Quando chega uma nova, a anterior não some.</p>
+    <section class="panel">
+      ${tabela([['Paciente'], ['Convênio'], ['Código'], ['Autorizadas', 'num'], ['Usadas', 'num'], ['Validade'], ['Situação']],
+        ord.map(g => {
+          const [txt, cls] = gStatus(g);
+          const ultima = guias.filter(x => x.pac === g.pac).slice(-1)[0] === g;
+          return [esc(nomeP(g.pac)), modal[pacientes.find(p => p.id === g.pac).mod].nome, esc(g.cod), g.autor, g.usadas, dBR(g.validade),
+            `<span class="badge ${cls}">${txt}</span>${ultima ? '' : '<br><span class="hint">Anterior: fica no histórico</span>'}`];
+        }))}
+    </section>
+    <section class="panel"><h3>Registrar nova autorização</h3>
+      <form data-form="autorizacao">
+        <div class="grid2">
+          <div class="field"><label for="a-pac">Paciente</label><select id="a-pac" name="pac" required>${convs.map(p => `<option value="${p.id}">${esc(p.nome)} · ${modal[p.mod].nome}</option>`).join('')}</select></div>
+          <div class="field"><label for="a-cod">Código da guia</label><input id="a-cod" name="cod" required placeholder="Ex.: VS-450001"></div>
+          <div class="field"><label for="a-aut">Sessões autorizadas</label><input id="a-aut" name="aut" type="number" min="1" max="60" required></div>
+          <div class="field"><label for="a-val">Válida até</label><input id="a-val" name="val" type="date" min="2026-12-28" required><p class="hint">Precisa ser uma data futura.</p></div>
+        </div>
+        <p class="hint">A guia mais recente passa a valer para novos atendimentos. As anteriores continuam no histórico.</p>
+        <button class="btn" type="submit">Salvar autorização</button>
+      </form>
+    </section>`;
+};
+
+// FISIOTERAPEUTA
+function infoPac(pid) {
+  const p = pacientes.find(x => x.id === pid);
+  const m = modal[p.mod];
+  if (m.tipo === 'particular') return {html: `<strong>Atendimento particular.</strong> Valor da sessão: ${brl(m.valor)}. Sem guia.`, ok: true};
+  const g = guiaAtiva(pid);
+  if (!g) return {html: `<strong>${m.nome}:</strong> sem guia ativa. Peça à recepção a nova autorização antes de registrar.`, ok: false};
+  return {html: `<strong>${m.nome}</strong> · guia ${esc(g.cod)} · ${g.usadas} de ${g.autor} sessões usadas · valor da sessão ${brl(m.valor)}.`, ok: true};
+}
+
+V['fisio:registrar'] = () => {
+  const i = infoPac(pacientes[0].id);
+  return `<h2>Registrar atendimento</h2>
+    <p class="sub">Preencha os dados da sessão. Ela fica aguardando a assinatura do paciente.</p>
+    <form class="panel" data-form="registrar" style="max-width:680px">
+      <div class="field"><label for="r-pac">Paciente</label>
+        <select id="r-pac" name="pac" data-live="pac" required>${pacientes.map(p => `<option value="${p.id}">${esc(p.nome)}</option>`).join('')}</select></div>
+      <div id="info" class="panel" role="status" aria-live="polite" style="background:var(--brand-soft)">${i.html}</div>
+      <div class="field"><label for="r-data">Data do atendimento</label>
+        <input id="r-data" name="data" type="date" value="${HOJE}" max="${HOJE}" required></div>
+      <button id="btn-reg" class="btn" type="submit" ${i.ok ? '' : 'disabled'}>Registrar sessão</button>
+    </form>`;
+};
+
+V['fisio:minhas'] = () => {
+  const ss = sessoes.filter(s => s.terap === CUR).sort((a, b) => a.data < b.data ? 1 : -1);
+  const c = st => ss.filter(s => s.st === st).length;
+  const motivo = s => s.st === 'glosada' ? `Motivo: ${esc(s.glosa.motivo)}. Fica sem pagamento até regularizar; a gerência acompanha.`
+    : s.st === 'regularizada' ? `Regularizada: ${esc(s.reg.nota)}`
+    : s.st === 'assinatura' ? 'Falta a assinatura do paciente. A recepção confere.' : '—';
+  return `<h2>Minhas sessões</h2>
+    <p class="sub">Acompanhe o que foi registrado por você e o que ainda depende de outra pessoa.</p>
+    ${cards([[c('assinatura'), 'Aguardando assinatura'], [c('enviada'), 'Com o convênio'], [c('glosada'), 'Glosadas, com motivo'], [ss.filter(pagavel).length, 'Liberadas para pagamento']])}
+    <section class="panel">
+      ${tabela([['Data'], ['Paciente'], ['Situação'], ['Observação']],
+        ss.map(s => [dBR(s.data), esc(nomeP(s.pac)),
+          badge(s.st) + (s.fech ? ' <span class="badge b-mute">Já no fechamento</span>' : ''), motivo(s)]),
+        'Nenhuma sessão registrada.')}
+    </section>
+    <p class="hint">Glosa é quando o convênio recusa a sessão. Você só precisa acompanhar o motivo; a regularização acontece com a recepção e a gerência.</p>`;
+};
+
+/* ---------- estado, navegação e render ---------- */
+const USUARIO = {gerente: 'Renata Souza (gerente)', recepcao: 'Bruna Lima (recepção)', fisio: 'Mariana Lopes (fisioterapeuta)'};
+const MENUS = {
+  gerente:  [['visao', 'Visão geral'], ['fechamento', 'Produção e fechamento'], ['glosas', 'Glosas'], ['fechamentos', 'Fechamentos e pagamentos'], ['usuarios', 'Usuários e permissões']],
+  recepcao: [['inicio', 'Início'], ['assinaturas', 'Assinaturas a conferir'], ['pacientes', 'Pacientes'], ['autorizacoes', 'Autorizações']],
+  fisio:    [['registrar', 'Registrar atendimento'], ['minhas', 'Minhas sessões']]
+};
+const state = {role: 'gerente', view: 'visao', fp: {ini: '2026-12-16', fim: '2026-12-27', t: 'all'}, gf: 'abertas', busca: '', pacSel: null};
+
+function render(focus = true) {
+  document.querySelectorAll('[data-role]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.role === state.role)));
+  $('#menu').innerHTML = MENUS[state.role].map(([v, l]) =>
+    `<button type="button" data-act="nav" data-v="${v}" ${state.view === v ? 'aria-current="page"' : ''}>${l}</button>`).join('');
+  $('#conteudo').innerHTML = `<p class="hint">Você está como <strong>${USUARIO[state.role]}</strong>. Troque de perfil pelos botões do topo.</p>` + V[state.role + ':' + state.view]();
+  if (focus) $('#conteudo').focus();
+}
+function setRole(r) {
+  state.role = r; state.view = MENUS[r][0][0]; state.pacSel = null; render();
+}
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg;
+  clearTimeout(toastT); toastT = setTimeout(() => t.textContent = '', 4500);
+}
+
+/* ---------- diálogo de confirmação ---------- */
+const dlg = $('#dlg');
+let okFn = null;
+function abrir({titulo, corpo, ok = 'Confirmar', perigo = false, gate = false, onOk}) {
+  $('#dlg-t').textContent = titulo;
+  $('#dlg-c').innerHTML = corpo;
+  $('#dlg-f').innerHTML = `<button type="button" class="btn sec" data-act="dlg-cancel">Cancelar</button>
+    <button type="button" id="dlg-ok" class="btn${perigo ? ' danger' : ''}" data-act="dlg-ok" ${gate ? 'disabled' : ''}>${ok}</button>`;
+  okFn = onOk;
+  const chk = $('#dlg-c input[type=checkbox]');
+  if (chk) chk.addEventListener('change', () => { $('#dlg-ok').disabled = !chk.checked; });
+  dlg.showModal();
+  ($('#dlg-c input, #dlg-c select, #dlg-c textarea') || $('#dlg-ok')).focus();
+}
+
+/* ---------- ações ---------- */
+const handlers = {
+  nav(b) { state.view = b.dataset.v; if (b.dataset.pac) state.pacSel = b.dataset.pac; render(); },
+  'pac-sel'(b) { state.pacSel = b.dataset.id; render(); },
+  'pac-novo'() { state.pacSel = 'novo'; render(); },
+  sign(b) {
+    const s = sessoes.find(x => x.id === b.dataset.id);
+    s.st = modal[s.mod].tipo === 'convenio' ? 'enviada' : 'confirmada';
+    toast(s.st === 'enviada' ? 'Assinatura conferida. Sessão enviada ao convênio.' : 'Assinatura conferida. Sessão confirmada.');
+    render();
+  },
+  'ret-ok'(b) {
+    const s = sessoes.find(x => x.id === b.dataset.id);
+    s.st = 'aceita'; toast('Retorno registrado: aceita pelo convênio.'); render();
+  },
+  'ret-gl'(b) {
+    const s = sessoes.find(x => x.id === b.dataset.id);
+    abrir({
+      titulo: 'Registrar glosa',
+      corpo: `<p>${esc(nomeP(s.pac))}, ${dBR(s.data)}. Motivo informado pelo convênio:</p>
+        <div class="field"><label for="mot">Motivo</label><select id="mot">${MOTIVOS.map(m => `<option>${esc(m)}</option>`).join('')}</select></div>
+        <p class="hint">Fica sem pagamento até ser regularizada.</p>`,
+      ok: 'Registrar glosa', perigo: true,
+      onOk: () => { s.st = 'glosada'; s.glosa = {motivo: $('#mot').value, data: HOJE}; toast('Glosa registrada.'); render(); }
+    });
+  },
+  'glosa-reg'(b) {
+    const s = sessoes.find(x => x.id === b.dataset.id);
+    abrir({
+      titulo: 'Registrar regularização',
+      corpo: `<p><strong>Motivo original:</strong> ${esc(s.glosa.motivo)}</p>
+        <p class="hint">O motivo original continua registrado. A regularização entra no histórico.</p>
+        <div class="field"><label for="nota">O que foi feito para regularizar?</label><textarea id="nota" rows="3"></textarea></div>
+        <p id="dlg-err" class="hint" role="alert" style="color:var(--danger)"></p>`,
+      ok: 'Registrar regularização',
+      onOk: () => {
+        const n = $('#nota').value.trim();
+        if (!n) { $('#dlg-err').textContent = 'Escreva o que foi feito. Ex.: guia reenviada com código corrigido.'; $('#nota').focus(); return false; }
+        s.st = 'regularizada'; s.reg = {nota: n, data: HOJE};
+        toast('Regularização registrada. A sessão volta ao cálculo de pagamento.'); render();
+      }
+    });
+  },
+  'fech-criar'() {
+    const fp = state.fp;
+    const lista = sessoesPeriodo(fp.ini, fp.fim, fp.t).filter(pagavel);
+    const total = lista.reduce((a, s) => a + s.repasse, 0);
+    const porT = terap.map(t => {
+      const x = lista.filter(s => s.terap === t.id);
+      return x.length ? `<li>${esc(t.nome)}: ${x.length} atendimentos, ${brl(x.reduce((a, s) => a + s.repasse, 0))}</li>` : '';
+    }).join('');
+    abrir({
+      titulo: 'Confirmar criação do fechamento',
+      corpo: `<p>Período ${dBR(fp.ini)} a ${dBR(fp.fim)}: <strong>${lista.length} atendimentos</strong>, total <strong>${brl(total)}</strong>.</p>
+        <ul>${porT}</ul>
+        <p class="hint">Depois de criado, estes atendimentos saem da lista de pagamentos e não entram em outro fechamento. Enquanto não for pago, o fechamento pode ser cancelado.</p>
+        <label class="chk"><input type="checkbox" id="conf"><span>Conferi os atendimentos e os valores desta prévia.</span></label>`,
+      ok: 'Criar fechamento', gate: true,
+      onOk: () => {
+        const id = 'FE' + (fechs.length + 1);
+        fechs.push({id, periodo: `${dBR(fp.ini)} a ${dBR(fp.fim)}`, status: 'aguardando', criado: HOJE, pagoEm: null, total, qtd: lista.length});
+        lista.forEach(s => s.fech = id);
+        toast(`Fechamento ${id} criado com ${lista.length} atendimentos.`);
+        state.view = 'fechamentos'; render();
+      }
+    });
+  },
+  pagar(b) {
+    const f = fechById(b.dataset.id);
+    abrir({
+      titulo: 'Confirmar pagamento',
+      corpo: `<p>Pagamento de <strong>${brl(fechTotal(f))}</strong> referente a ${f.qtd ?? ''} atendimentos (${esc(f.periodo)}).</p>
+        <div class="field"><label for="dpag">Data do pagamento</label><input type="date" id="dpag" value="${HOJE}" required></div>
+        <label class="chk"><input type="checkbox"><span>Conferi os valores por profissional.</span></label>
+        <p class="hint">Depois de marcado como pago, o fechamento não pode mais ser cancelado.</p>`,
+      ok: 'Confirmar pagamento', gate: true,
+      onOk: () => { f.status = 'pago'; f.pagoEm = $('#dpag').value; toast('Pagamento registrado.'); render(); }
+    });
+  },
+  'fech-cancelar'(b) {
+    const f = fechById(b.dataset.id);
+    abrir({
+      titulo: 'Cancelar fechamento',
+      corpo: `<p>O fechamento ${esc(f.periodo)} será cancelado e os atendimentos voltam para a lista de pagamentos. O registro continua no histórico.</p>`,
+      ok: 'Cancelar fechamento', perigo: true,
+      onOk: () => {
+        const ss = sessoes.filter(s => s.fech === f.id);
+        f.total = fechTotal(f); f.qtd = ss.length;
+        ss.forEach(s => s.fech = null);
+        f.status = 'cancelado'; toast('Fechamento cancelado.'); render();
+      }
+    });
+  },
+  'dlg-cancel'() { dlg.close(); },
+  'dlg-ok'() { const r = okFn && okFn(); if (r !== false) dlg.close(); }
+};
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.role) { setRole(b.dataset.role); return; }
+  if (b.dataset.act && handlers[b.dataset.act]) handlers[b.dataset.act](b);
+});
+
+document.addEventListener('submit', e => {
+  const f = e.target;
+  if (!f.dataset.form) return;
+  e.preventDefault();
+  const fd = new FormData(f);
+  switch (f.dataset.form) {
+    case 'fech-prev':
+      state.fp = {ini: fd.get('ini'), fim: fd.get('fim'), t: fd.get('t')};
+      render(); break;
+    case 'paciente': {
+      const dados = {nome: fd.get('nome').trim(), tel: fd.get('tel').trim(), mod: fd.get('mod')};
+      if (f.dataset.id) { Object.assign(pacientes.find(x => x.id === f.dataset.id), dados); state.pacSel = f.dataset.id; }
+      else { const id = 'p' + (pacientes.length + 1); pacientes.push({id, ...dados}); state.pacSel = id; }
+      toast('Cadastro salvo.'); render(); break;
+    }
+    case 'autorizacao':
+      guias.push({id: 'g' + (guias.length + 1), pac: fd.get('pac'), cod: fd.get('cod').trim(),
+                  autor: Number(fd.get('aut')), usadas: 0, validade: fd.get('val')});
+      toast('Nova autorização registrada. A anterior continua no histórico.'); render(); break;
+    case 'registrar': {
+      const p = pacientes.find(x => x.id === fd.get('pac'));
+      const m = modal[p.mod];
+      const g = m.tipo === 'convenio' ? guiaAtiva(p.id) : null;
+      if (m.tipo === 'convenio' && !g) { toast('Este paciente não tem guia ativa.'); return; }
+      if (g) g.usadas++;
+      sessoes.push({id: 's' + (++nid), data: fd.get('data'), pac: p.id, terap: CUR, guia: g ? g.id : null, mod: p.mod,
+                    valor: m.valor, repasse: Math.round(m.valor * m.pct * 100) / 100, st: 'assinatura', fech: null, glosa: null, reg: null});
+      toast('Sessão registrada. Aguardando a assinatura do paciente.');
+      state.view = 'minhas'; render(); break;
+    }
+  }
+});
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'busca') { state.busca = e.target.value; $('#lista-pac').innerHTML = listaPac(); }
+});
+
+document.addEventListener('change', e => {
+  if (e.target.dataset.live === 'pac') {
+    const i = infoPac(e.target.value);
+    $('#info').innerHTML = i.html; $('#btn-reg').disabled = !i.ok;
+  }
+  if (e.target.id === 'gf') { state.gf = e.target.value; render(false); $('#gf').focus(); }
+});
+
+setRole('gerente');
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+ "caso": "N3_curso",
+ "cond": "completa",
+ "modelo": "haiku",
+ "lidos": [
+  "aprendizagem-e-metacognicao.md"
+ ],
+ "seg": 12,
+ "entrada": 13053,
+ "saida": 1696,
+ "custo": 0.0017150000000000002,
+ "resposta": "**Recomendação:** não use ranking. Use progresso de competência e retomada sem punição. Sequência de dias também não, pelo menos não como está pensada.\n\n**Por quê:** adultos que voltam a estudar costumam chegar com receio de não dar conta. Ranking expõe quem está atrasado, e quem está atrasado é justamente quem tende a desistir. A sequência cria outro problema: quem perde um dia vê o número zerar, sente culpa e tende a abandonar de vez. Ambos tratam a ausência como falha da pessoa, e não como parte normal de quem estuda com trabalho, família e pouco tempo.\n\n**Decisões:**\n- **Trocar a sequência por metas semanais escolhidas pela pessoa** (ex.: \"3 sessões esta semana\"). Ela escolhe o ritmo, e perder um dia não apaga o que já fez. — *muda se* os dados mostrarem que a rotina diária é o que mais sustenta quem fica.\n- **Mostrar progresso em competência, não em posição:** \"agora você resolve equações de 1º grau com um passo\", em vez de \"você está em 47º lugar\". Cada tela de resultado diz o que a pessoa já sabe fazer.\n- **Ao voltar depois de dias parados, retomar sem cobrança:** mostrar o que já foi visto e propor um exercício curto de revisão, sem mensagem de \"você ficou X dias sem estudar\".\n- **Atacar a semana dois diretamente:** é provável que o conteúdo fique mais difícil ali e a pessoa perceba a distância entre o que acha que sabe e o que sabe. Antes de qualquer gamificação, revise a transição: exemplo resolvido, depois exemplo com lacuna, depois problema, com ajuda diminuindo conforme ela acerta. Erro deve vir com o raciocínio mostrado, não só \"errado\".\n- **Tirar da frente a autoavaliação obrigatória:** pode ser útil, mas só depois de concluir a atividade, opcional. No começo de conteúdo novo, ela compete com o aprendizado.\n\n**Supus que:** a desistência na semana dois é causada por dificuldade do conteúdo e pela sensação de atraso, e não por preço, horário ou problema técnico. Isso é hipótese, não dado. Se a causa real for outra, o plano muda.\n\n**Quem fica de fora:** quem tem pouco tempo e perde dias por imprevisto. A sequência os pune; a meta semanal não. Também quem tem vergonha de errar em público; ranking piora isso.\n\n**Verificar com pessoas:**\n1. Entrevistar 5 a 8 alunos que pararam na semana dois: o que estava difícil, o que sentiram, o que faltou.\n2. Medir onde exatamente cai a conclusão (qual aula, qual tipo de exercício) nos dados que você já tem.\n3. Depois de mudar, testar com um grupo se a retenção na semana dois melhora, comparando com quem está no formato atual."
+}

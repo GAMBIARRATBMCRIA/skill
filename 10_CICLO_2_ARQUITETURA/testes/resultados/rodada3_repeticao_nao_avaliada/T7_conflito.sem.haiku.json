@@ -1,0 +1,11 @@
+{
+ "caso": "T7_conflito",
+ "cond": "sem",
+ "modelo": "haiku",
+ "lidos": [],
+ "seg": 8,
+ "entrada": 1011,
+ "saida": 1121,
+ "custo": 0.0008971000000000001,
+ "resposta": "Eu não limitaria a 3 planos fixos. Escolher 3 para todos os usuários pode esconder opções que servem bem a perfis diferentes, e o problema de confusão pode ser resolvido de outras formas.\n\n**Alternativas que reduzem a confusão sem esconder planos:**\n\n1. **Perguntas iniciais.** Pergunte idade, cidade, orçamento e se a pessoa precisa de rede específica (hospital ou médico de preferência). Assim a lista cai para 2 ou 3 relevantes.\n2. **Filtros e ordenação.** Preço, cobertura, rede credenciada, coparticipação. O usuário controla o que vê.\n3. **Destaque de recomendados.** Mostre 3 com selo (\"Mais econômico\", \"Melhor custo-benefício\", \"Mais completo\") e deixe os outros acessíveis, por exemplo em \"Ver todos os 14\".\n4. **Comparação lado a lado de até 3.** O usuário escolhe os planos que quer comparar. Isso resolve bem a parte de \"confundir\" na hora da decisão.\n\n**Se o seu chefe insistir nos 3 fixos**, escolha por critério explícito, não por intuição:\n- Um mais barato, um de melhor custo-benefício e um mais completo. Isso cobre faixas diferentes de necessidade.\n- Ou os 3 mais contratados, se você tiver esse dado.\n\nTambém vale rotular bem o critério (\"Estes são os 3 mais escolhidos em [cidade]\") para o usuário saber que existem outras opções.\n\n**Um ponto de atenção:** planos de saúde são um setor regulado pela ANS, e órgãos de defesa do consumidor costumam cobrar transparência na apresentação de opções. Se o comparador vai funcionar como vitrine de venda, vale confirmar com o jurídico ou com compliance antes de ocultar 11 dos 14 planos.\n\nSe quiser, posso ajudar a montar a estrutura da tela (filtros, cards e fluxo de comparação) ou um texto para levar a proposta ao seu chefe."
+}

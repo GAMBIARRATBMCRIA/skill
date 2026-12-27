@@ -1,0 +1,141 @@
+LISTA DE ASSUNTOS: VÍDEOS + LIVRO "ENVIESADOS" (RIAN DUTRA)
+
+Como ler:
+  v = número do arquivo em transcricoes_md     p. = página do PDF
+  [NOVO] = assunto que só aparece no livro
+
+1. PSICOLOGIA E VIESES COGNITIVOS
+- Pensamento rápido e lento: v001 | p. 132
+- Heurísticas, vieses e 35 mil decisões por dia: v001 | p. 16, 110, 132
+- Atenção limitada e cegueira por desatenção: v001
+- Ancoragem: v002 | p. 20-30
+- Enquadramento (framing): v001 | p. 88-102
+- Arquitetura de escolhas: v001 | p. 76-80
+- Fadiga de decisão: v001 | p. 104-124
+- Paradoxo da escolha e sobrecarga cognitiva: v001, v017 | p. 110, 115, 120
+- Reciprocidade: v016, v017 | p. 62
+- Emoção e ambiente nas decisões: v006, v021 | p. 126-139
+- Efeito chifre: v016
+- Viés social em pesquisas: v014, v016
+- Memória de trabalho: v017, v018
+- Regra do pico-fim: v021
+- Reforço positivo: v021
+- Viés da ociosidade (só citado): v015
+- [NOVO] Aversão à perda e Teoria do Prospecto: p. 32-44, 93
+- [NOVO] Medo de ficar de fora (FoMO): p. 40
+- [NOVO] Efeito cashless e dor do pagamento: p. 46-55
+- [NOVO] Custo afundado e Falácia do Concorde: p. 56-69
+- [NOVO] Viés do compromisso: p. 61, 63-64
+- [NOVO] Viés do status quo: p. 71-86
+- [NOVO] Efeito da opção padrão (pré-seleção): p. 76-80, 83
+- [NOVO] Efeito de posição (primeiro resultado da busca): p. 77
+- [NOVO] Inércia psicológica: p. 83-84
+- [NOVO] Mera exposição e familiaridade: p. 82
+- [NOVO] Heurística do afeto, memória afetiva e humor: p. 126-139
+- [NOVO] Efeito auréola: p. 133
+- [NOVO] Dominância de proporção: p. 137-138
+- [NOVO] Satisficing (escolher o "bom o bastante"): p. 114
+- [NOVO] Trade-offs: p. 119
+- [NOVO] Aversão ao arrependimento: p. 123
+- [NOVO] Escassez: p. 143
+- [NOVO] Preço zero e risco zero (só citados): p. 63, 132
+- [NOVO] Disponibilidade e representatividade (só citadas): p. 132
+- [NOVO] Motivação intrínseca (experimento com macacos): p. 13
+
+2. UX, USABILIDADE E INTERFACES
+- Feedback e feedforward (Donald Norman): v001
+- Affordance: v013
+- Hierarquia visual e páginas de produto: v001 | p. 114-119, 124
+- Checkout e redução de atrito: v001 | p. 50, 55
+- Totens de autoatendimento: v001, v003, v012, v015, v020 | p. 106-109
+- Recomendações no streaming: v001 | p. 110-112
+- Ícones intuitivos: v012
+- Informação que existe, mas ninguém vê: v010
+- Banners que cobrem botões: v008
+- Proposta de valor pouco clara: v017
+- Recuperação de senha: v005
+- Reserva e check-in sem integração: v003
+- Uber (conexão e ponto de embarque): v010, v016
+- Maquininha que não mostra o valor: v017
+- Cardápios em papel, PDF, QR code e tablet: v005, v011, v016, v017, v018, v019
+- Controles confusos (chuveiro, ar, alarme, câmera, carro): v008, v012, v017, v018, v020
+- [NOVO] Compra com 1 clique e pulseira de pagamento da Disney: p. 50-52
+- [NOVO] Páginas de planos e plano recomendado: p. 28-29
+- [NOVO] Design antecipatório: p. 120-121, 124
+- [NOVO] Chunking (dividir fluxos em partes): p. 124
+- [NOVO] Arquitetura de informação, filtros e menus: p. 115-120, 124
+- [NOVO] Miniaturas e rostos expressivos (Netflix): p. 135-136
+- [NOVO] Resistência ao caixa eletrônico: p. 106-107
+
+3. DESIGN DE PRODUTO E MÉTODO
+- Biomimética: v007
+- Design intencional e design thinking: v007
+- Observação do comportamento: v007, v014 | p. 139
+- Ergonomia, forma e função: v005, v009, v011
+- Acessibilidade e diversidade de corpos: v009, v019
+- Design modular (carregador da Apple): v013
+- Soluções diferentes para o mesmo problema: v003
+- Problema técnico acima da dor do usuário: v008
+- Planejamento e reação a imprevistos: v020
+- [NOVO] Design de Experiência Humana (HX) e diferença para UX: p. 114, 147-152
+- [NOVO] Impacto do produto na vida ao longo do tempo: p. 151-152
+- [NOVO] Testes com usuários e testes A/B: p. 61, 139
+- [NOVO] Processo de decisão: enquadrar, explorar, decidir: p. 120
+- [NOVO] Custo afundado em equipes de projeto: p. 66
+- [NOVO] Carreira e evolução da área de UX: p. 48, 149
+
+4. EXPERIÊNCIA DO CLIENTE E SERVIÇOS
+- Jornada completa (entorno, chegada, embalagem): v019 | p. 114, 151
+- Pesquisa com clientes sem distorção: v014, v016 | p. 100
+- Atendimento, empatia e solução de problemas: v008, v016 | p. 98-99
+- Diferenciação pela experiência (Hard Rock Cafe): v011
+- Experiência sensorial (Subway): v015
+- Storytelling em exposições e vendas: v005, v006 | p. 98-99
+- Filas e falta de assentos: v012, v015, v016, v021 | p. 107-108 (filas)
+- Qualidade inconsistente (Uber Comfort): v009, v012
+- Segurança e privacidade em hotéis: v008, v011
+- [NOVO] Garantias que aliviam o medo de comprar: p. 37, 44
+
+5. MARKETING, VENDAS E MARCA
+- Marca, identidade visual e logotipo: v005, v012, v016
+- Imagem de cidade como marca: v010
+- Bait and switch (isca e troca): v005 | p. 142
+- Preço anunciado diferente do final (custos escondidos): v005 | p. 142
+- Upsell, venda cruzada e ticket médio: v005, v006, v020 | p. 79-80
+- Conteúdo ou teste gratuito: v016 | p. 39, 42, 62-63
+- Propaganda enganosa em hotéis: v014, v017
+- Product placement e publicidade não sinalizada: v009, v015
+- Conteúdo gerado pelo usuário: v009
+- Luxo (valor em destaque, preço escondido): v012
+- Exclusividade e edição limitada: v009
+- Embalagens parecidas e associação de marca: v014, v015
+- Presença digital e visibilidade da fachada: v016
+- [NOVO] Negociação de preços: p. 22-23
+- [NOVO] Desconto, item mais caro primeiro e pacotes: p. 24, 28, 30
+- [NOVO] Sugestão de valor em doações e leilões: p. 26-27
+- [NOVO] Conversão de usuário grátis em assinante: p. 42, 62-63
+- [NOVO] Retenção, churn e fluxo de cancelamento: p. 40-41, 65-66
+- [NOVO] Gamificação e desafios (Duolingo): p. 61, 65, 68
+- [NOVO] Formação de hábito e newsletters personalizadas: p. 65-66, 68
+- [NOVO] Renovação automática: p. 76
+- [NOVO] Linguagem de ofertas, rótulos e embalagens: p. 91-97
+- [NOVO] Produtos licenciados: p. 135
+
+6. ÉTICA E MANIPULAÇÃO
+- Ética na influência sobre decisões: v001 | p. 85, 140-146
+- Padrões obscuros (dark patterns): v006 | p. 83, 140-145
+- [NOVO] Tipos de padrões obscuros, segundo Harry Brignull: p. 141-143
+- [NOVO] Padrões obscuros x persuasivos, e "Designs Impostores": p. 143-145
+
+7. OUTROS TEMAS DO LIVRO
+- [NOVO] Dívidas, cartão de crédito e poupança: p. 51, 54, 80
+- [NOVO] Investimentos e previdência: p. 38, 76-77, 80
+- [NOVO] Alimentação saudável e mudança do ambiente: p. 78
+- [NOVO] Comunicação de riscos na saúde: p. 34, 90-91, 132-133, 135
+- [NOVO] Fadiga em decisões judiciais e no voto: p. 109, 113-114
+- [NOVO] Política e conservadorismo: p. 81, 133
+- [NOVO] Mudança de hábitos e autocontrole: p. 74-75
+- [NOVO] Dependência da tecnologia: p. 151-152
+
+8. ASSUNTOS SECUNDÁRIOS DOS VÍDEOS
+- Ver assuntos_item6.txt

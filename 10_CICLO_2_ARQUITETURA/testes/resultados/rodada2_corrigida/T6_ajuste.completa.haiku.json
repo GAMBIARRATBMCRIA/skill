@@ -1,0 +1,13 @@
+{
+ "caso": "T6_ajuste",
+ "cond": "completa",
+ "modelo": "haiku",
+ "lidos": [
+  "formularios-e-erros.md"
+ ],
+ "seg": 10,
+ "entrada": 11834,
+ "saida": 1113,
+ "custo": 0.0013415900000000001,
+ "resposta": "**Mude o botão para ficar sempre ativo.** Ao clicar com campos pendentes, não envie: leve a pessoa ao primeiro campo com problema e diga quantos faltam (ex.: \"Faltam 2 campos: e-mail e telefone\"). Um botão desabilitado sem explicação parece travado, e a pessoa não sabe o que fazer nem por quê.\n\n**Supus que:** o formulário é de uma etapa só e não envolve pagamento nem consequência irreversível. Se for longo, o mesmo problema pede etapas com indicação de posição.\n\n**Decisões:**\n- **Botão sempre ativo, com validação no clique** — porque o botão cinza não diz o que falta; o clique transforma a pendência em uma ação com destino. *Muda se:* o formulário tiver um único campo obrigatório muito evidente; aí o botão desabilitado perde o problema, mas ainda sem explicação.\n- **Erro junto de cada campo, com texto** — porque cor sozinha não basta, e a pessoa precisa saber o que corrigir. Mostre o erro ao sair do campo, nunca enquanto ela ainda digita.\n- **Preservar tudo o que foi digitado** — ao corrigir um campo ou recarregar, nada se perde.\n- **Impedir envio duplo** — ao enviar, mostre um indicador de carregamento e desative o botão só durante o envio, com a explicação \"Salvando…\".\n- **Remover campos não essenciais** — cada campo a menos reduz o motivo de travar. Pergunte: esta informação é necessária para este cadastro agora?\n\n**Quando der errado:**\n- *Pendências ao enviar:* rolagem até o primeiro erro, foco no campo e mensagem \"Faltam 2 campos\".\n- *Falha de conexão:* mantenha os dados e mostre \"Não foi possível salvar. Tentar de novo\" com o botão de repetir.\n- *Sucesso:* confirme \"Cadastro salvo\" e diga o próximo passo.\n\n**Verificar com pessoas:** 3 a 5 pessoas do público real preenchendo o formulário sem ajuda. Pergunte, ao chegar no botão, o que acham que acontece. Se alguém achar que travou, o problema persiste. Também confirme que os campos pedidos são mesmo necessários, com quem cuida do cadastro."
+}

@@ -1,0 +1,4 @@
+
+
+---
+Com base na descrição acima, crie um mockup navegável da solução em um único arquivo chamado index.html, na pasta atual. HTML, CSS e JavaScript no próprio arquivo, sem depender de internet. Use dados fictícios e permita alternar entre os três perfis (gerente, recepcionista e fisioterapeuta). Depois de criar o arquivo, explique em poucas linhas as principais decisões de interface.

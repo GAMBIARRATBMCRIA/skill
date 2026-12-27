@@ -1,0 +1,11 @@
+{
+ "caso": "T6_ajuste",
+ "cond": "sem",
+ "modelo": "haiku",
+ "lidos": [],
+ "seg": 8,
+ "entrada": 1014,
+ "saida": 1058,
+ "custo": 0.0009555,
+ "resposta": "A melhor mudança é **parar de desabilitar o botão**. Deixe-o sempre clicável e, quando algo estiver errado, explique o problema ali mesmo. Um botão cinza sem explicação parece bug, e a pessoa não tem como saber o que falta.\n\n## O que fazer\n\n**1. Mantenha o botão ativo e valide ao clicar**\nAo clicar em Salvar com campos inválidos:\n- não envie o formulário;\n- marque os campos com erro;\n- mova o foco para o primeiro campo com problema;\n- role a tela até ele, se necessário.\n\n**2. Mostre o erro perto do campo**\nUse mensagens específicas, não genéricas:\n- Ruim: \"Formulário inválido\"\n- Bom: \"Informe um e-mail válido, como nome@exemplo.com\"\n\n**3. Dê um resumo perto do botão (opcional, mas ajuda muito)**\nSe o formulário é longo, uma linha como \"Faltam 2 campos: E-mail e Telefone\" logo acima do botão mostra o que resta sem a pessoa precisar procurar.\n\n**4. Valide enquanto a pessoa preenche, sem exagero**\n- Valide cada campo ao sair dele (evento `blur`), não a cada tecla.\n- Mostre o erro só depois que o campo foi tocado. Erro aparecendo antes de digitar incomoda.\n- Quando o erro for corrigido, remova a mensagem na hora. Isso dá o feedback de que está tudo certo.\n\n**5. Se precisar mesmo desabilitar, explique**\nEm alguns casos você quer evitar envio incompleto. Nesse caso:\n- use `aria-disabled=\"true\"` em vez de `disabled`, para o botão continuar focável por leitores de tela e poder mostrar a explicação;\n- ao clicar, exiba a mensagem do que falta;\n- mantenha o visual de desabilitado apenas como apoio, nunca como única indicação.\n\n**6. Enquanto envia, mostre estado de carregamento**\nDesabilite o botão só durante o envio e troque o texto para \"Salvando...\" com um spinner. Assim fica claro que o sistema está trabalhando e a pessoa não clica duas vezes.\n\n## Resumo\n\nTroque \"botão cinza e mudo\" por: **botão sempre ativo + validação ao clicar + erro específico ao lado do campo + foco no primeiro erro**. Isso resolve a sensação de travamento e ainda deixa o formulário mais acessível.\n\nSe quiser, posso sugerir o texto das mensagens de erro para os campos do seu formulário. Me diga quais são."
+}

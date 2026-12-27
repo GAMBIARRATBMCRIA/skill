@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmonia Fisioterapia — Mockup de administração</title>
+<style>
+:root{--azul:#1d4f6b;--azul-claro:#e7f0f5;--texto:#1c2630;--cinza:#5b6670;--borda:#d5dde3;--fundo:#f6f8fa;--foco:#0b5cad}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:var(--fundo);font-size:16px;line-height:1.5}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid var(--azul);background:var(--azul);color:#fff;border-radius:6px;padding:8px 14px;min-height:40px}
+button.sec{background:#fff;color:var(--azul)}
+button[disabled]{opacity:.6;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+input,select,textarea{border:1px solid #7d8a94;border-radius:6px;padding:8px 10px;min-height:40px;background:#fff;width:100%;color:var(--texto)}
+label{display:block;font-weight:600;margin-bottom:4px}
+.campo{margin-bottom:14px}
+.campo.erro input,.campo.erro select,.campo.erro textarea{border:2px solid #9b1c1c}
+.msg-erro{color:#9b1c1c;font-size:.95rem;margin:4px 0 0;font-weight:600}
+.ajuda{color:var(--cinza);font-size:.9rem;margin:4px 0 0}
+header{background:var(--azul);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.marca{font-weight:700;font-size:1.15rem}
+header .ajuda{color:#dbe8ef;margin:0}
+.perfis{display:flex;gap:6px;flex-wrap:wrap}
+.perfis button{background:transparent;border:1px solid #fff;color:#fff}
+.perfis button[aria-pressed="true"]{background:#fff;color:var(--azul)}
+.aviso-demo{background:#fff;color:var(--cinza);font-size:.85rem;padding:6px 20px;border-bottom:1px solid var(--borda)}
+.corpo{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 110px)}
+nav.menu{background:#fff;border-right:1px solid var(--borda);padding:12px}
+nav.menu button{display:block;width:100%;text-align:left;background:transparent;color:var(--texto);border:0;margin-bottom:4px}
+nav.menu button[aria-current="page"]{background:var(--azul-claro);color:var(--azul);font-weight:700}
+main{padding:20px 24px;min-width:0}
+h1{font-size:1.6rem;margin:0 0 4px;color:var(--azul)}
+h2{font-size:1.2rem;margin:22px 0 10px}
+h3{font-size:1.05rem;margin:18px 0 8px}
+.subt{color:var(--cinza);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--borda);border-radius:8px;padding:14px}
+.card .num{font-size:1.5rem;font-weight:700}
+.card .rot{color:var(--cinza);font-size:.9rem}
+.painel{background:#fff;border:1px solid var(--borda);border-radius:8px;padding:16px;margin-bottom:16px}
+.tabela-wrap{overflow-x:auto;background:#fff;border:1px solid var(--borda);border-radius:8px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--borda);vertical-align:top}
+thead th{font-size:.9rem;color:var(--cinza);white-space:nowrap}
+tfoot th,tfoot td{font-weight:700}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.85rem;font-weight:600;border:1px solid currentColor;margin:1px 0}
+.t-ok{color:#1e6b3a;background:#e3f4e9}
+.t-alerta{color:#8a4b00;background:#fff1d6}
+.t-erro{color:#9b1c1c;background:#fde8e8}
+.t-neutro{color:#34434f;background:#eef2f5}
+.t-azul{color:var(--azul);background:var(--azul-claro)}
+.linha-acao{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.caixa-msg{padding:12px 14px;border-radius:8px;margin:0 0 16px;border:1px solid}
+.caixa-msg ul{margin:6px 0 0;padding-left:20px}
+.caixa-msg.ok{background:#e3f4e9;border-color:#1e6b3a;color:#124a27}
+.caixa-msg.erro{background:#fde8e8;border-color:#9b1c1c;color:#6e1414}
+.ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:start}
+.lista-sel button{display:block;width:100%;text-align:left;background:#fff;color:var(--texto);border:1px solid var(--borda);margin-bottom:6px}
+.lista-sel button[aria-current="true"]{border-color:var(--azul);box-shadow:inset 4px 0 0 var(--azul)}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:860px){.ficha{grid-template-columns:1fr}}
+@media (max-width:700px){
+  .corpo{grid-template-columns:1fr}
+  nav.menu{display:flex;flex-wrap:wrap;gap:4px;border-right:0;border-bottom:1px solid var(--borda)}
+  nav.menu button{width:auto;margin:0}
+  nav.menu p{width:100%}
+  main{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="marca">Harmonia Fisioterapia</div>
+    <p class="ajuda">Administração da clínica · mockup</p>
+  </div>
+  <div class="perfis" role="group" aria-label="Trocar perfil de demonstração">
+    <button type="button" data-act="role" data-role="gerente" aria-pressed="true">Gerente</button>
+    <button type="button" data-act="role" data-role="recepcao" aria-pressed="false">Recepção</button>
+    <button type="button" data-act="role" data-role="fisio" aria-pressed="false">Fisioterapeuta</button>
+  </div>
+</header>
+<div class="aviso-demo">Dados fictícios. Use os botões do topo para ver o que cada pessoa enxerga e faz.</div>
+<div class="corpo">
+  <nav class="menu" id="menu" aria-label="Menu principal"></nav>
+  <main id="main"></main>
+</div>
+<div class="sr" aria-live="polite" id="anuncio"></div>
+
+<script>
+/* ===================== Utilidades ===================== */
+const HOJE = '2026-12-27', PERIODO = '2026-12';
+const fmt = n => Number(n).toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+const dataBR = d => d ? d.split('-').reverse().join('/') : '—';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dias = d => Math.round((new Date(d) - new Date(HOJE)) / 864e5);
+const card = (v, l) => `<div class="card"><div class="num">${v}</div><div class="rot">${l}</div></div>`;
+const anunciar = t => { document.getElementById('anuncio').textContent = t; };
+
+/* ===================== Dados fictícios ===================== */
+const PERFIS = {
+  gerente:  {nome:'Gerente', pessoa:'Administração', menu:[['visao','Visão geral'],['producao','Produção dos profissionais'],['fechamento','Fechamento e pagamentos'],['glosas','Glosas'],['usuarios','Usuários e permissões']]},
+  recepcao: {nome:'Recepção', pessoa:'Mariana Costa', menu:[['pendencias','Pendências'],['pacientes','Pacientes e autorizações']]},
+  fisio:    {nome:'Fisioterapeuta', pessoa:'Camila Reis', menu:[['registrar','Registrar atendimento'],['minhas','Minhas sessões']]}
+};
+const EU = 'f1'; // fisioterapeuta logada no mockup
+
+const profissionais = [
+  {id:'f1', nome:'Camila Reis'},
+  {id:'f2', nome:'Lucas Almeida'},
+  {id:'f3', nome:'Beatriz Nunes'}
+];
+
+let pacientes = [
+  {id:1, nome:'Ana Beatriz Lima', telefone:'(11) 98111-2233', tipo:'Convênio'},
+  {id:2, nome:'Carlos Menezes', telefone:'(11) 97222-3344', tipo:'Particular'},
+  {id:3, nome:'Helena Porto', telefone:'(11) 96333-4455', tipo:'Convênio'},
+  {id:4, nome:'Joana Ribeiro', telefone:'(11) 95444-5566', tipo:'Convênio'},
+  {id:5, nome:'Pedro Alves', telefone:'(11) 94555-6677', tipo:'Particular'}
+];
+
+// valorSessao = valor repassado ao profissional (fictício)
+let guias = [
+  {id:'g0', pac:1, tipo:'Convênio',  convenio:'Saúde Plus', codigo:'SP-18855', autorizadas:8,  validade:'2026-08-31', valorSessao:45},
+  {id:'g1', pac:1, tipo:'Convênio',  convenio:'Saúde Plus', codigo:'SP-20417', autorizadas:10, validade:'2027-03-31', valorSessao:45},
+  {id:'g2', pac:3, tipo:'Convênio',  convenio:'Vida Mais',  codigo:'VM-5530',  autorizadas:2,  validade:'2026-12-30', valorSessao:45},
+  {id:'g3', pac:4, tipo:'Convênio',  convenio:'Saúde Plus', codigo:'SP-20590', autorizadas:10, validade:'2027-01-15', valorSessao:45},
+  {id:'g4', pac:2, tipo:'Particular',convenio:'—', codigo:'—', autorizadas:8, validade:'2027-06-30', valorSessao:90},
+  {id:'g5', pac:5, tipo:'Particular',convenio:'—', codigo:'—', autorizadas:5, validade:'2027-02-28', valorSessao:90}
+];
+
+// status: assinatura | conferencia | confirmada | glosada | regularizada
+let sessoes = [
+  {id:101, pac:1, fisio:'f1', guia:'g0', data:'2026-11-20', status:'confirmada', fech:'F-0001'},
+  {id:102, pac:1, fisio:'f1', guia:'g1', data:'2026-12-02', status:'confirmada', fech:null},
+  {id:103, pac:1, fisio:'f1', guia:'g1', data:'2026-12-09', status:'confirmada', fech:null},
+  {id:104, pac:1, fisio:'f1', guia:'g1', data:'2026-12-16', status:'conferencia', fech:null},
+  {id:105, pac:1, fisio:'f1', guia:'g1', data:'2026-12-23', status:'assinatura', fech:null},
+  {id:106, pac:2, fisio:'f2', guia:'g4', data:'2026-12-03', status:'confirmada', fech:null},
+  {id:107, pac:3, fisio:'f2', guia:'g2', data:'2026-12-04', status:'glosada', motivo:'Carteirinha sem validade na data do atendimento', fech:null},
+  {id:108, pac:3, fisio:'f2', guia:'g2', data:'2026-12-11', status:'confirmada', fech:null},
+  {id:109, pac:4, fisio:'f3', guia:'g3', data:'2026-12-05', status:'confirmada', fech:null},
+  {id:110, pac:4, fisio:'f3', guia:'g3', data:'2026-12-12', status:'confirmada', fech:null},
+  {id:111, pac:4, fisio:'f3', guia:'g3', data:'2026-12-19', status:'glosada', motivo:'Assinatura do paciente ilegível', fech:null},
+  {id:112, pac:5, fisio:'f3', guia:'g5', data:'2026-12-18', status:'assinatura', fech:null},
+  {id:113, pac:2, fisio:'f2', guia:'g4', data:'2026-12-17', status:'confirmada', fech:null}
+];
+
+// situacao: aguardando | pago
+let fechamentos = [
+  {id:'F-0001', fisio:'f1', periodo:'2026-11', sessoes:[101], total:45, status:'pago', pagoEm:'2026-12-05'}
+];
+
+let usuarios = [
+  {nome:'Gerente (você)', papel:'Gerente', perms:{financeiro:true, pagar:true, usuarios:true}},
+  {nome:'Mariana Costa', papel:'Recepção', perms:{financeiro:false, pagar:false, usuarios:false}},
+  {nome:'Camila Reis', papel:'Fisioterapeuta', perms:{financeiro:false, pagar:false, usuarios:false}},
+  {nome:'Lucas Almeida', papel:'Fisioterapeuta', perms:{financeiro:false, pagar:false, usuarios:false}}
+];
+const PERMS = [['financeiro','Ver financeiro'],['pagar','Registrar pagamentos'],['usuarios','Gerenciar usuários']];
+
+const ST = {
+  assinatura:  {txt:'Aguardando assinatura', cls:'t-alerta'},
+  conferencia: {txt:'Aguardando conferência', cls:'t-azul'},
+  confirmada:  {txt:'Confirmada', cls:'t-ok'},
+  glosada:     {txt:'Glosada', cls:'t-erro'},
+  regularizada:{txt:'Regularizada', cls:'t-ok'}
+};
+
+/* ===================== Regras ===================== */
+const valorSessao = s => guias.find(g => g.id === s.guia).valorSessao;
+const pagavel = s => (s.status === 'confirmada' || s.status === 'regularizada') && !s.fech;
+const usadas = gid => sessoes.filter(s => s.guia === gid).length;
+const nomePac = id => pacientes.find(p => p.id === id).nome;
+const nomeProf = id => profissionais.find(p => p.id === id).nome;
+const tagSt = s => `<span class="tag ${ST[s.status].cls}">${ST[s.status].txt}</span>`;
+
+function situacaoGuia(g){
+  const u = usadas(g.id), restam = g.autorizadas - u, dv = dias(g.validade);
+  if (dv < 0) return {txt:'Encerrada · venceu em ' + dataBR(g.validade), cls:'t-neutro', bloqueia:true};
+  if (restam <= 0) return {txt:`Esgotada (${u} de ${g.autorizadas} usadas)`, cls:'t-erro', bloqueia:true};
+  if (dv <= 30) return {txt:`Vence em ${dv} dias · ${restam} restantes`, cls:'t-alerta', bloqueia:false};
+  return {txt:`Ativa · ${restam} de ${g.autorizadas} restantes`, cls:'t-ok', bloqueia:false};
+}
+const tagGuia = g => { const s = situacaoGuia(g); return `<span class="tag ${s.cls}">${esc(s.txt)}</span>`; };
+const guiaAlerta = g => dias(g.validade) >= 0 && situacaoGuia(g).cls !== 't-ok';
+const pendPac = id => sessoes.filter(s => s.pac === id && s.status === 'conferencia').length
+                    + guias.filter(g => g.pac === id && guiaAlerta(g)).length;
+
+/* ===================== Estado ===================== */
+const state = {role:'gerente', view:'visao', pacId:1, busca:'', msg:null, erros:null, dupCheck:null, confirmarFech:false, revisarPag:null, regular:null};
+
+function resetar(){ state.erros=null; state.msg=null; state.confirmarFech=false; state.revisarPag=null; state.regular=null; state.dupCheck=null; }
+
+/* ===================== Formulários ===================== */
+const erroDe = (f, id) => (state.erros && state.erros.form === f) ? (state.erros.lista.find(e => e.campo === id) || {}).txt : undefined;
+const vv = (f, id, def='') => (state.erros && state.erros.form === f && state.erros.v && state.erros.v[id] !== undefined) ? state.erros.v[id] : def;
+const ae = (f, id) => erroDe(f, id) ? `aria-invalid="true" aria-describedby="${id}-erro"` : '';
+function fld(f, id, label, inner, ajuda=''){
+  const e = erroDe(f, id);
+  return `<div class="campo${e ? ' erro' : ''}"><label for="${id}">${label}</label>${inner}${ajuda ? `<p class="ajuda">${ajuda}</p>` : ''}${e ? `<p class="msg-erro" id="${id}-erro">${esc(e)}</p>` : ''}</div>`;
+}
+const inpEl = (f, id, tipo, def, extra='') => `<input id="${id}" name="${id}" type="${tipo}" value="${esc(vv(f,id,def))}" ${extra} ${ae(f,id)}>`;
+const selEl = (f, id, opts, def) => { const v = vv(f,id,def); return `<select id="${id}" name="${id}" ${ae(f,id)}>${opts.map(([k,t]) => `<option value="${esc(k)}"${String(k)===String(v) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`; };
+function resumoErros(f){
+  if (!state.erros || state.erros.form !== f) return '';
+  const n = state.erros.lista.length;
+  return `<div class="caixa-msg erro" role="alert" tabindex="-1" data-foco><strong>${n === 1 ? 'Corrija este ponto:' : `Corrija estes ${n} pontos:`}</strong><ul>${state.erros.lista.map(e => `<li><a href="#${e.campo}">${esc(e.txt)}</a></li>`).join('')}</ul></div>`;
+}
+function optsGuias(pac, def){
+  const gs = guias.filter(g => g.pac === pac).sort((a,b) => b.validade.localeCompare(a.validade));
+  if (!gs.length) return '<option value="">Sem guia cadastrada</option>';
+  const sel = (def && gs.some(g => g.id === def)) ? def : (gs.find(g => !situacaoGuia(g).bloqueia) || gs[0]).id;
+  return gs.map(g => {
+    const s = situacaoGuia(g);
+    const nome = g.tipo === 'Convênio' ? `${g.convenio} · ${g.codigo}` : 'Particular';
+    return `<option value="${g.id}"${g.id === sel ? ' selected' : ''}>${esc(nome)} — ${esc(s.txt)}</option>`;
+  }).join('');
+}
+
+/* ===================== Gerente ===================== */
+function vGeral(){
+  const mes = sessoes.filter(s => s.data.startsWith(PERIODO));
+  const conf = mes.filter(s => s.status === 'confirmada' || s.status === 'regularizada').length;
+  const pend = mes.filter(s => s.status === 'assinatura' || s.status === 'conferencia').length;
+  const glos = sessoes.filter(s => s.status === 'glosada');
+  const valGlos = glos.reduce((a,s) => a + valorSessao(s), 0);
+  const aPagar = sessoes.filter(pagavel).reduce((a,s) => a + valorSessao(s), 0);
+  const pago = fechamentos.filter(f => f.status === 'pago' && f.pagoEm.startsWith(PERIODO)).reduce((a,f) => a + f.total, 0);
+  const aguard = fechamentos.filter(f => f.status === 'aguardando');
+  return `<h1>Visão geral</h1>
+  <p class="subt">Dezembro de 2026 · dados em ${dataBR(HOJE)}</p>
+  <div class="cards">
+    ${card(mes.length, 'Sessões realizadas no mês')}
+    ${card(conf, 'Confirmadas')}
+    ${card(pend, 'Aguardando assinatura ou conferência')}
+    ${card(glos.length, `Glosadas (${fmt(valGlos)} fora do cálculo)`)}
+    ${card(fmt(aPagar), 'A pagar aos profissionais')}
+    ${card(fmt(pago), 'Já pago neste mês')}
+  </div>
+  <h2>Pede ação agora</h2>
+  <div class="painel">
+    <ul>
+      ${glos.length ? `<li>${glos.length} glosa(s) para regularizar. <button class="sec" type="button" data-act="view" data-view="glosas">Ver glosas</button></li>` : ''}
+      ${aguard.length ? `<li>${aguard.length} fechamento(s) aguardando registro de pagamento. <button class="sec" type="button" data-act="view" data-view="fechamento">Ver fechamentos</button></li>` : ''}
+      ${(!glos.length && !aguard.length) ? '<li>Nada pendente.</li>' : ''}
+    </ul>
+    <p class="ajuda">Assinaturas e conferências são feitas pela recepção. Aqui aparecem só como número.</p>
+  </div>`;
+}
+
+function vProducao(){
+  const linhas = profissionais.map(p => {
+    const ss = sessoes.filter(s => s.fisio === p.id && s.data.startsWith(PERIODO));
+    const c = (...st) => ss.filter(s => st.includes(s.status)).length;
+    const receber = sessoes.filter(s => s.fisio === p.id && pagavel(s)).reduce((a,s) => a + valorSessao(s), 0);
+    return `<tr><th scope="row">${esc(p.nome)}</th><td>${ss.length}</td><td>${c('confirmada','regularizada')}</td><td>${c('assinatura','conferencia')}</td><td>${c('glosada')}</td><td><strong>${fmt(receber)}</strong></td></tr>`;
+  }).join('');
+  return `<h1>Produção dos profissionais</h1>
+  <p class="subt">Dezembro de 2026. Veja a produção de cada profissional e o que já pode ser pago.</p>
+  <div class="tabela-wrap" tabindex="0" role="region" aria-label="Produção por profissional">
+    <table>
+      <thead><tr><th scope="col">Profissional</th><th scope="col">Realizadas</th><th scope="col">Confirmadas</th><th scope="col">Aguardando</th><th scope="col">Glosadas</th><th scope="col">A receber</th></tr></thead>
+      <tbody>${linhas}</tbody>
+    </table>
+  </div>
+  <div class="painel" style="margin-top:14px">
+    <p><strong>Como ler:</strong> "A receber" soma só sessões confirmadas ou regularizadas que ainda não entraram em fechamento. Sessões aguardando assinatura e glosadas ficam fora até serem resolvidas.</p>
+  </div>`;
+}
+
+function vFechamento(){
+  const prev = profissionais.map(p => {
+    const inc = sessoes.filter(s => s.fisio === p.id && pagavel(s));
+    return {p, inc, total: inc.reduce((a,s) => a + valorSessao(s), 0)};
+  });
+  const totalGeral = prev.reduce((a,x) => a + x.total, 0);
+  const fora = sessoes.filter(s => !pagavel(s) && s.data.startsWith(PERIODO));
+  const podeGerar = totalGeral > 0;
+
+  const linhasPrev = prev.map(x => `<tr><th scope="row">${esc(x.p.nome)}</th><td>${x.inc.length}</td><td>${fmt(x.total)}</td></tr>`).join('');
+  const linhasFora = fora.map(s => `<tr><td>${dataBR(s.data)}</td><td>${esc(nomePac(s.pac))}</td><td>${esc(nomeProf(s.fisio))}</td><td>${s.fech ? `<span class="tag t-neutro">Já no fechamento ${s.fech}</span>` : tagSt(s)}${s.status === 'glosada' ? `<br><span class="ajuda">${esc(s.motivo)}</span>` : ''}</td></tr>`).join('');
+
+  const acao = state.confirmarFech
+    ? `<div class="painel"><h3 tabindex="-1" data-foco>Confirmar fechamento de dezembro</h3>
+        <p>Serão criados ${prev.filter(x => x.inc.length).length} fechamento(s), somando <strong>${fmt(totalGeral)}</strong>. Essas sessões saem de "a pagar" e passam a constar no fechamento. Confira a prévia acima antes de confirmar.</p>
+        <div class="linha-acao"><button type="button" data-act="confirmar-fech">Confirmar e gerar fechamentos</button><button class="sec" type="button" data-act="cancelar-fech">Voltar</button></div></div>`
+    : `<div class="linha-acao"><button type="button" data-act="gerar-prev" ${podeGerar ? '' : 'disabled'}>Gerar fechamento de dezembro</button>${podeGerar ? '' : '<span class="ajuda">Não há sessões prontas para pagamento.</span>'}</div>`;
+
+  const linhasFech = fechamentos.map(f => {
+    const situ = f.status === 'pago'
+      ? `<span class="tag t-ok">Pago em ${dataBR(f.pagoEm)}</span>`
+      : '<span class="tag t-alerta">Aguardando pagamento</span>';
+    const acaoF = f.status === 'aguardando'
+      ? `<button class="sec" type="button" data-act="pagar" data-id="${f.id}" aria-label="Registrar pagamento de ${esc(f.id)}">Registrar pagamento</button>`
+      : '—';
+    return `<tr><th scope="row">${f.id}</th><td>${esc(nomeProf(f.fisio))}</td><td>${f.sessoes.length}</td><td>${fmt(f.total)}</td><td>${situ}</td><td>${acaoF}</td></tr>`;
+  }).join('');
+
+  let revisao = '';
+  const rf = fechamentos.find(f => f.id === state.revisarPag && f.status === 'aguardando');
+  if (rf) {
+    const lista = rf.sessoes.map(id => { const s = sessoes.find(x => x.id === id); return `<li>${dataBR(s.data)} · ${esc(nomePac(s.pac))}</li>`; }).join('');
+    revisao = `<div class="painel"><h3 tabindex="-1" data-foco>Revisar pagamento ${rf.id}</h3>
+      <p>Pagar <strong>${fmt(rf.total)}</strong> a ${esc(nomeProf(rf.fisio))}, referente a ${rf.sessoes.length} sessão(ões):</p>
+      <ul>${lista}</ul>
+      <div class="linha-acao"><button type="button" data-act="confirmar-pag" data-id="${rf.id}">Confirmar pagamento</button><button class="sec" type="button" data-act="cancelar-pag">Cancelar</button></div></div>`;
+  }
+
+  return `<h1>Fechamento e pagamentos</h1>
+  <p class="subt">Prévia do que será pago em dezembro, fechamentos anteriores e pagamentos já feitos.</p>
+
+  <h2>Prévia de dezembro</h2>
+  <div class="tabela-wrap" tabindex="0" role="region" aria-label="Prévia do fechamento por profissional">
+    <table>
+      <thead><tr><th scope="col">Profissional</th><th scope="col">Sessões que entram</th><th scope="col">Total a pagar</th></tr></thead>
+      <tbody>${linhasPrev}</tbody>
+      <tfoot><tr><th scope="row">Total</th><td></td><td>${fmt(totalGeral)}</td></tr></tfoot>
+    </table>
+  </div>
+  <h3>Ficam de fora</h3>
+  ${fora.length ? `<div class="tabela-wrap" tabindex="0" role="region" aria-label="Sessões que ficam de fora"><table>
+    <thead><tr><th scope="col">Data</th><th scope="col">Paciente</th><th scope="col">Profissional</th><th scope="col">Motivo</th></tr></thead>
+    <tbody>${linhasFora}</tbody></table></div>` : '<p class="ajuda">Nenhuma sessão de fora neste período.</p>'}
+  <div style="margin-top:14px">${acao}</div>
+
+  <h2>Fechamentos</h2>
+  <div class="tabela-wrap" tabindex="0" role="region" aria-label="Lista de fechamentos">
+    <table>
+      <thead><tr><th scope="col">Fechamento</th><th scope="col">Profissional</th><th scope="col">Sessões</th><th scope="col">Total</th><th scope="col">Situação</th><th scope="col">Ação</th></tr></thead>
+      <tbody>${linhasFech}</tbody>
+    </table>
+  </div>
+  ${revisao}`;
+}
+
+function vGlosas(){
+  const gl = sessoes.filter(s => s.motivo).sort((a,b) => (a.status === 'glosada' ? -1 : 1) - (b.status === 'glosada' ? -1 : 1));
+  const linhas = gl.map(s => {
+    const g = guias.find(x => x.id === s.guia);
+    const acaoG = s.status === 'glosada'
+      ? `<button class="sec" type="button" data-act="regularizar" data-id="${s.id}" aria-label="Regularizar sessão de ${esc(nomePac(s.pac))} em ${dataBR(s.data)}">Regularizar</button>`
+      : '<span class="ajuda">Histórico preservado</span>';
+    return `<tr><td>${esc(nomePac(s.pac))}</td><td>${esc(g.convenio)}</td><td>${dataBR(s.data)}</td><td>${esc(s.motivo)}</td><td>${tagSt(s)}${s.regularizacao ? `<br><span class="ajuda">Como: ${esc(s.regularizacao)}</span>` : ''}</td><td>${acaoG}</td></tr>`;
+  }).join('');
+
+  let painel = '';
+  const s = sessoes.find(x => x.id === state.regular);
+  if (s) {
+    const e = erroDe('reg', 'reg-txt');
+    painel = `<div class="painel">${resumoErros('reg')}
+      <h3 tabindex="-1" data-foco>Regularizar sessão de ${esc(nomePac(s.pac))} em ${dataBR(s.data)}</h3>
+      <p>O valor de ${fmt(valorSessao(s))} volta ao cálculo de pagamento. O motivo original continua registrado.</p>
+      <div class="campo${e ? ' erro' : ''}"><label for="reg-txt">Como foi resolvida</label>
+        <textarea id="reg-txt" rows="3" ${ae('reg','reg-txt')}>${esc(vv('reg','reg-txt',''))}</textarea>
+        ${e ? `<p class="msg-erro" id="reg-txt-erro">${esc(e)}</p>` : ''}</div>
+      <div class="linha-acao"><button type="button" data-act="confirmar-reg" data-id="${s.id}">Confirmar regularização</button><button class="sec" type="button" data-act="cancelar-reg">Cancelar</button></div></div>`;
+  }
+
+  return `<h1>Glosas</h1>
+  <p class="subt">Sessões que o convênio não aceitou. Enquanto não forem regularizadas, não entram no pagamento.</p>
+  <div class="tabela-wrap" tabindex="0" role="region" aria-label="Lista de glosas">
+    <table>
+      <thead><tr><th scope="col">Paciente</th><th scope="col">Convênio</th><th scope="col">Data</th><th scope="col">Motivo</th><th scope="col">Situação</th><th scope="col">Ação</th></tr></thead>
+      <tbody>${linhas || '<tr><td colspan="6">Nenhuma glosa registrada.</td></tr>'}</tbody>
+    </table>
+  </div>
+  <div style="margin-top:16px">${painel}</div>`;
+}
+
+function vUsuarios(){
+  const linhas = usuarios.map((u,i) => `<tr><th scope="row">${esc(u.nome)}</th><td>${u.papel}</td>${PERMS.map(([k,t]) => `<td><input type="checkbox" data-user="${i}" data-perm="${k}" ${u.perms[k] ? 'checked' : ''} ${i === 0 ? 'disabled' : ''} aria-label="${t} — ${esc(u.nome)}"></td>`).join('')}</tr>`).join('');
+  return `<h1>Usuários e permissões</h1>
+  <p class="subt">Quem acessa a clínica e o que cada pessoa pode fazer. O gerente sempre tem acesso completo.</p>
+  <div class="tabela-wrap" tabindex="0" role="region" aria-label="Usuários e permissões">
+    <table>
+      <thead><tr><th scope="col">Pessoa</th><th scope="col">Perfil</th>${PERMS.map(([k,t]) => `<th scope="col">${t}</th>`).join('')}</tr></thead>
+      <tbody>${linhas}</tbody>
+    </table>
+  </div>
+  <p class="ajuda">Mudanças aparecem no aviso lateral. Neste mockup, as permissões não bloqueiam telas.</p>`;
+}
+
+/* ===================== Recepção ===================== */
+function vPendencias(){
+  const conf = sessoes.filter(s => s.status === 'conferencia');
+  const ass = sessoes.filter(s => s.status === 'assinatura');
+  const gAlerta = guias.filter(guiaAlerta);
+  return `<h1>Pendências</h1>
+  <p class="subt">Confira as assinaturas dos pacientes e acompanhe as guias que precisam de atenção.</p>
+
+  <h2>Assinaturas para conferir (${conf.length})</h2>
+  ${conf.length ? `<div class="tabela-wrap" tabindex="0" role="region" aria-label="Assinaturas para conferir"><table>
+    <thead><tr><th scope="col">Data</th><th scope="col">Paciente</th><th scope="col">Profissional</th><th scope="col">Ação</th></tr></thead>
+    <tbody>${conf.map(s => `<tr><td>${dataBR(s.data)}</td><td>${esc(nomePac(s.pac))}</td><td>${esc(nomeProf(s.fisio))}</td><td><button type="button" data-act="confirmar-ass" data-id="${s.id}" aria-label="Conferir e confirmar sessão de ${esc(nomePac(s.pac))} em ${dataBR(s.data)}">Conferir e confirmar</button></td></tr>`).join('')}</tbody>
+  </table></div>` : '<p class="ajuda">Nenhuma assinatura aguardando conferência.</p>'}
+
+  <h2>Aguardando o paciente assinar (${ass.length})</h2>
+  ${ass.length ? `<div class="tabela-wrap" tabindex="0" role="region" aria-label="Aguardando assinatura"><table>
+    <thead><tr><th scope="col">Data</th><th scope="col">Paciente</th><th scope="col">Profissional</th></tr></thead>
+    <tbody>${ass.map(s => `<tr><td>${dataBR(s.data)}</td><td>${esc(nomePac(s.pac))}</td><td>${esc(nomeProf(s.fisio))}</td></tr>`).join('')}</tbody>
+  </table></div>` : '<p class="ajuda">Nenhuma sessão aguardando assinatura.</p>'}
+
+  <h2>Guias que precisam de atenção (${gAlerta.length})</h2>
+  ${gAlerta.length ? `<div class="tabela-wrap" tabindex="0" role="region" aria-label="Guias com atenção"><table>
+    <thead><tr><th scope="col">Paciente</th><th scope="col">Convênio</th><th scope="col">Código</th><th scope="col">Situação</th><th scope="col">Ação</th></tr></thead>
+    <tbody>${gAlerta.map(g => `<tr><td>${esc(nomePac(g.pac))}</td><td>${esc(g.convenio)}</td><td>${esc(g.codigo)}</td><td>${tagGuia(g)}</td><td><button class="sec" type="button" data-act="pac" data-id="${g.pac}" data-view="pacientes" aria-label="Abrir paciente ${esc(nomePac(g.pac))} para nova autorização">Abrir paciente</button></td></tr>`).join('')}</tbody>
+  </table></div>` : '<p class="ajuda">Nenhuma guia precisa de atenção.</p>'}`;
+}
+
+function listaPac(){
+  const q = state.busca.trim().toLowerCase();
+  const ps = pacientes.filter(p => p.nome.toLowerCase().includes(q));
+  if (!ps.length) return `<p class="ajuda">Nenhum paciente com "${esc(state.busca)}". Cadastre abaixo.</p>`;
+  return ps.map(p => {
+    const pe = pendPac(p.id);
+    return `<button type="button" data-act="pac" data-id="${p.id}" ${p.id === state.pacId ? 'aria-current="true"' : ''}><strong>${esc(p.nome)}</strong><br><span class="ajuda">${p.tipo}${pe ? ` · ${pe} pendência(s)` : ''}</span></button>`;
+  }).join('');
+}
+
+function vPacientes(){
+  const p = pacientes.find(x => x.id === state.pacId) || pacientes[0];
+  const gs = guias.filter(g => g.pac === p.id).sort((a,b) => b.validade.localeCompare(a.validade));
+  const linhas = gs.map(g => `<tr><td>${g.tipo === 'Convênio' ? esc(g.convenio) : 'Particular'}</td><td>${esc(g.codigo)}</td><td>${dataBR(g.validade)}</td><td>${usadas(g.id)} de ${g.autorizadas}</td><td>${tagGuia(g)}</td></tr>`).join('');
+  const formAut = p.tipo === 'Convênio'
+    ? `<form id="form-aut" class="painel" novalidate>
+        ${resumoErros('aut')}
+        ${fld('aut','aut-conv','Convênio', selEl('aut','aut-conv',[['Saúde Plus','Saúde Plus'],['Vida Mais','Vida Mais'],['Outro','Outro (não listado)']],'Saúde Plus'))}
+        ${fld('aut','aut-cod','Código da autorização', inpEl('aut','aut-cod','text',''), 'Copie exatamente como aparece na guia.')}
+        ${fld('aut','aut-qtd','Sessões autorizadas', inpEl('aut','aut-qtd','number','',' min="1" max="60" inputmode="numeric"'))}
+        ${fld('aut','aut-val','Validade da guia', inpEl('aut','aut-val','date',''))}
+        <div class="linha-acao"><button type="submit">Salvar autorização</button><span class="ajuda">A autorização anterior continua no histórico.</span></div>
+       </form>`
+    : '<p class="painel ajuda">Paciente particular: não há código de convênio. As sessões são controladas pelo pacote cadastrado.</p>';
+  return `<h1>Pacientes e autorizações</h1>
+  <p class="subt">Cadastre pacientes e registre as guias de convênio. Autorizações anteriores ficam no histórico.</p>
+  <div class="ficha">
+    <div>
+      <div class="campo"><label for="busca">Buscar paciente pelo nome</label><input id="busca" type="search" value="${esc(state.busca)}" autocomplete="off"></div>
+      <div id="lista-pac" class="lista-sel">${listaPac()}</div>
+      <div class="painel" style="margin-top:14px">
+        <h2 style="margin-top:0">Novo cadastro</h2>
+        <form id="form-pac" novalidate>
+          ${resumoErros('pac')}
+          ${fld('pac','pac-nome','Nome completo', inpEl('pac','pac-nome','text',''))}
+          ${fld('pac','pac-tel','Telefone com DDD', inpEl('pac','pac-tel','tel',''))}
+          ${fld('pac','pac-tipo','Tipo de atendimento', selEl('pac','pac-tipo',[['Convênio','Convênio'],['Particular','Particular']],'Convênio'))}
+          <button type="submit">Cadastrar paciente</button>
+        </form>
+      </div>
+    </div>
+    <section aria-labelledby="h-ficha">
+      <h2 id="h-ficha" style="margin-top:0">${esc(p.nome)}</h2>
+      <p class="subt">${p.tipo} · ${esc(p.telefone)}</p>
+      <h3>Guias e autorizações</h3>
+      <div class="tabela-wrap" tabindex="0" role="region" aria-label="Guias de ${esc(p.nome)}"><table>
+        <thead><tr><th scope="col">Convênio</th><th scope="col">Código</th><th scope="col">Validade</th><th scope="col">Usadas</th><th scope="col">Situação</th></tr></thead>
+        <tbody>${linhas || '<tr><td colspan="5">Nenhuma guia cadastrada.</td></tr>'}</tbody>
+      </table></div>
+      <h3>Registrar nova autorização</h3>
+      ${formAut}
+    </section>
+  </div>`;
+}
+
+/* ===================== Fisioterapeuta ===================== */
+function vRegistrar(){
+  const pacSel = +vv('fisio','f-pac','1');
+  return `<h1>Registrar atendimento</h1>
+  <p class="subt">Registre a sessão realizada. Depois, o paciente assina e a recepção confere.</p>
+  <div class="ficha">
+    <form id="form-fisio" class="painel" novalidate>
+      ${resumoErros('fisio')}
+      ${fld('fisio','f-pac','Paciente', selEl('fisio','f-pac', pacientes.map(p => [String(p.id), p.nome]), '1'))}
+      ${fld('fisio','f-data','Data do atendimento', inpEl('fisio','f-data','date',HOJE))}
+      ${fld('fisio','f-guia','Guia ou autorização', `<select id="f-guia" name="f-guia" ${ae('fisio','f-guia')}>${optsGuias(pacSel, vv('fisio','f-guia'))}</select>`, 'Guias esgotadas ou vencidas não permitem registro.')}
+      <div class="linha-acao"><button type="submit">${state.dupCheck ? 'Registrar mesmo assim' : 'Registrar sessão'}</button></div>
+    </form>
+    <aside class="painel">
+      <h2 style="margin-top:0">Depois de salvar</h2>
+      <p>A sessão fica <strong>aguardando assinatura</strong>. Ela só conta como confirmada depois que o paciente assina e a recepção confere.</p>
+      <p class="ajuda">Seus registros aparecem em "Minhas sessões".</p>
+    </aside>
+  </div>`;
+}
+
+function vMinhas(){
+  const mine = sessoes.filter(s => s.fisio === EU).sort((a,b) => b.data.localeCompare(a.data));
+  const cA = mine.filter(s => s.status === 'assinatura').length;
+  const cC = mine.filter(s => s.status === 'conferencia').length;
+  const cG = mine.filter(s => s.status === 'glosada').length;
+  const linhas = mine.map(s => `<tr><td>${dataBR(s.data)}</td><td>${esc(nomePac(s.pac))}</td><td>${tagSt(s)}${s.status === 'glosada' ? `<br><span class="ajuda">Motivo: ${esc(s.motivo)}</span>` : ''}</td></tr>`).join('');
+  return `<h1>Minhas sessões</h1>
+  <p class="subt">Acompanhe o que registrou e o que ainda depende de assinatura ou regularização.</p>
+  <div class="cards">
+    ${card(cA, 'Aguardando assinatura do paciente')}
+    ${card(cC, 'Aguardando conferência da recepção')}
+    ${card(cG, 'Glosadas para verificar')}
+  </div>
+  <h2>Registros</h2>
+  ${mine.length ? `<div class="tabela-wrap" tabindex="0" role="region" aria-label="Minhas sessões"><table>
+    <thead><tr><th scope="col">Data</th><th scope="col">Paciente</th><th scope="col">Situação</th></tr></thead>
+    <tbody>${linhas}</tbody>
+  </table></div>` : '<p class="ajuda">Você ainda não registrou sessões.</p>'}`;
+}
+
+/* ===================== Ações ===================== */
+function salvarSessao(){
+  const pac = +document.getElementById('f-pac').value;
+  const dt = document.getElementById('f-data').value;
+  const gid = document.getElementById('f-guia').value;
+  const v = {'f-pac': String(pac), 'f-data': dt, 'f-guia': gid};
+  const lista = [];
+  if (!dt) lista.push({campo:'f-data', txt:'Informe a data do atendimento.'});
+  else if (dt > HOJE) lista.push({campo:'f-data', txt:'A data não pode ser depois de hoje.'});
+  const g = guias.find(x => x.id === gid);
+  if (!g) lista.push({campo:'f-guia', txt:'Este paciente não tem guia cadastrada. Peça à recepção o cadastro da autorização.'});
+  else {
+    const sit = situacaoGuia(g);
+    if (sit.bloqueia) lista.push({campo:'f-guia', txt:`Guia indisponível (${sit.txt}). Peça à recepção uma nova autorização antes de registrar.`});
+  }
+  if (!lista.length) {
+    const chave = pac + '|' + dt;
+    const dup = sessoes.some(s => s.pac === pac && s.data === dt);
+    if (dup && state.dupCheck !== chave) {
+      state.dupCheck = chave;
+      lista.push({campo:'f-data', txt:'Já existe sessão deste paciente nesta data. Se for outro atendimento, clique em "Registrar mesmo assim".'});
+    }
+  }
+  if (lista.length) { state.erros = {form:'fisio', lista, v}; render(); return; }
+
+  sessoes.push({id:Date.now(), pac, fisio:EU, guia:gid, data:dt, status:'assinatura', fech:null});
+  state.erros = null; state.dupCheck = null;
+  state.msg = {tipo:'ok', txt:`Sessão de ${esc(nomePac(pac))} registrada. Peça ao paciente que assine para confirmar o atendimento.`};
+  render();
+}
+
+function salvarAut(f){
+  const v = Object.fromEntries(new FormData(f));
+  const cod = (v['aut-cod'] || '').trim();
+  const q = Number(v['aut-qtd']);
+  const lista = [];
+  if (!cod) lista.push({campo:'aut-cod', txt:'Informe o código da autorização, como está na guia.'});
+  if (!Number.isInteger(q) || q < 1 || q > 60) lista.push({campo:'aut-qtd', txt:'Informe quantas sessões foram autorizadas, de 1 a 60.'});
+  if (!v['aut-val']) lista.push({campo:'aut-val', txt:'Informe a validade da guia.'});
+  else if (v['aut-val'] < HOJE) lista.push({campo:'aut-val', txt:'A validade precisa ser a partir de hoje. Guias vencidas ficam só no histórico.'});
+  if (lista.length) { state.erros = {form:'aut', lista, v}; render(); return; }
+  guias.push({id:'g' + Date.now(), pac:state.pacId, tipo:'Convênio', convenio:v['aut-conv'], codigo:cod, autorizadas:q, validade:v['aut-val'], valorSessao:45});
+  state.erros = null;
+  state.msg = {tipo:'ok', txt:`Autorização ${esc(cod)} registrada. A anterior continua no histórico do paciente.`};
+  render();
+}
+
+function salvarPaciente(f){
+  const v = Object.fromEntries(new FormData(f));
+  const nome = (v['pac-nome'] || '').trim();
+  const tel = (v['pac-tel'] || '').replace(/\D/g, '');
+  const lista = [];
+  if (nome.length < 3) lista.push({campo:'pac-nome', txt:'Informe o nome completo.'});
+  if (tel.length < 10) lista.push({campo:'pac-tel', txt:'Informe o telefone com DDD, com 10 ou 11 números.'});
+  if (lista.length) { state.erros = {form:'pac', lista, v}; render(); return; }
+  const id = Math.max(...pacientes.map(p => p.id)) + 1;
+  pacientes.push({id, nome, telefone:v['pac-tel'].trim(), tipo:v['pac-tipo']});
+  state.pacId = id; state.busca = ''; state.erros = null;
+  state.msg = {tipo:'ok', txt:`Cadastro de ${esc(nome)} criado.${v['pac-tipo'] === 'Convênio' ? ' Agora registre a autorização do convênio.' : ''}`};
+  render();
+}
+
+function regularizar(id){
+  const s = sessoes.find(x => x.id === id);
+  const txt = document.getElementById('reg-txt').value.trim();
+  if (txt.length < 10) {
+    state.erros = {form:'reg', lista:[{campo:'reg-txt', txt:'Descreva como a glosa foi resolvida (pelo menos 10 letras).'}], v:{'reg-txt':txt}};
+    render(); return;
+  }
+  s.status = 'regularizada'; s.regularizacao = txt;
+  state.regular = null; state.erros = null;
+  state.msg = {tipo:'ok', txt:`Sessão regularizada. ${fmt(valorSessao(s))} voltam ao cálculo de pagamento. O motivo original ficou registrado.`};
+  render();
+}
+
+function gerarFechamentos(){
+  let n = fechamentos.length, criados = 0, total = 0;
+  profissionais.forEach(p => {
+    const inc = sessoes.filter(s => s.fisio === p.id && pagavel(s));
+    if (!inc.length) return;
+    n++;
+    const t = inc.reduce((a,s) => a + valorSessao(s), 0);
+    const id = 'F-' + String(n).padStart(4, '0');
+    inc.forEach(s => s.fech = id);
+    fechamentos.push({id, fisio:p.id, periodo:PERIODO, sessoes:inc.map(s => s.id), total:t, status:'aguardando', pagoEm:null});
+    criados++; total += t;
+  });
+  state.confirmarFech = false;
+  state.msg = {tipo:'ok', txt:`${criados} fechamento(s) gerados, somando ${fmt(total)}. Registre o pagamento de cada um quando for feito.`};
+  render();
+}
+
+function pagar(id){
+  const f = fechamentos.find(x => x.id === id);
+  f.status = 'pago'; f.pagoEm = HOJE;
+  state.revisarPag = null;
+  state.msg = {tipo:'ok', txt:`Pagamento de ${fmt(f.total)} a ${esc(nomeProf(f.fisio))} registrado em ${dataBR(HOJE)}.`};
+  render();
+}
+
+/* ===================== Render e eventos ===================== */
+const VISTAS = {visao:vGeral, producao:vProducao, fechamento:vFechamento, glosas:vGlosas, usuarios:vUsuarios, pendencias:vPendencias, pacientes:vPacientes, registrar:vRegistrar, minhas:vMinhas};
+
+function render(){
+  document.querySelectorAll('[data-role]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.role === state.role)));
+  const p = PERFIS[state.role];
+  document.getElementById('menu').innerHTML =
+    `<p class="ajuda" style="margin:0 0 10px">Você está vendo como:<br><strong>${p.nome}</strong> · ${esc(p.pessoa)}</p>` +
+    p.menu.map(([k,t]) => `<button type="button" data-act="view" data-view="${k}" ${state.view === k ? 'aria-current="page"' : ''}>${t}</button>`).join('');
+  const main = document.getElementById('main');
+  const msg = state.msg ? `<div class="caixa-msg ${state.msg.tipo}" role="status" tabindex="-1" data-foco>${state.msg.txt}</div>` : '';
+  main.innerHTML = msg + VISTAS[state.view]();
+  state.msg = null;
+  const h1 = main.querySelector('h1');
+  if (h1) h1.setAttribute('tabindex', '-1');
+  (main.querySelector('[data-foco]') || h1 || main).focus();
+}
+
+function trocarPerfil(r){ state.role = r; state.view = PERFIS[r].menu[0][0]; resetar(); render(); }
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const d = el.dataset;
+  const id = isNaN(d.id) ? d.id : Number(d.id);
+  switch (d.act) {
+    case 'role': trocarPerfil(d.role); break;
+    case 'view': state.view = d.view; resetar(); render(); break;
+    case 'pac': state.pacId = id; state.erros = null; if (d.view) state.view = d.view; render(); break;
+    case 'confirmar-ass': {
+      const s = sessoes.find(x => x.id === id);
+      s.status = 'confirmada';
+      state.msg = {tipo:'ok', txt:`Assinatura de ${esc(nomePac(s.pac))} conferida. Sessão confirmada.`};
+      render(); break;
+    }
+    case 'gerar-prev': state.confirmarFech = true; render(); break;
+    case 'cancelar-fech': state.confirmarFech = false; render(); break;
+    case 'confirmar-fech': gerarFechamentos(); break;
+    case 'pagar': state.revisarPag = id; render(); break;
+    case 'cancelar-pag': state.revisarPag = null; render(); break;
+    case 'confirmar-pag': pagar(id); break;
+    case 'regularizar': state.regular = id; state.erros = null; render(); break;
+    case 'cancelar-reg': state.regular = null; state.erros = null; render(); break;
+    case 'confirmar-reg': regularizar(id); break;
+  }
+});
+
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id === 'form-fisio') salvarSessao();
+  if (e.target.id === 'form-aut') salvarAut(e.target);
+  if (e.target.id === 'form-pac') salvarPaciente(e.target);
+});
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'busca') {
+    state.busca = e.target.value;
+    document.getElementById('lista-pac').innerHTML = listaPac();
+  }
+});
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'f-pac') { document.getElementById('f-guia').innerHTML = optsGuias(+t.value, null); state.dupCheck = null; }
+  if (t.id === 'f-data') state.dupCheck = null;
+  if (t.dataset.perm !== undefined) {
+    const u = usuarios[+t.dataset.user];
+    u.perms[t.dataset.perm] = t.checked;
+    const rotulo = PERMS.find(x => x[0] === t.dataset.perm)[1];
+    state.msg = null;
+    anunciar(`${rotulo} ${t.checked ? 'concedido' : 'retirado'} para ${u.nome}.`);
+  }
+});
+
+render();
+</script>
+</body>
+</html>

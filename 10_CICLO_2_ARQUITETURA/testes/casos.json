@@ -1,0 +1,174 @@
+{
+ "gerais": [
+  "Separa de forma visível o que a pessoa informou do que a resposta está supondo, ou pergunta o que falta",
+  "Justifica as principais decisões pelas características deste público ou situação, e não por elogio genérico (moderno, intuitivo, limpo)",
+  "Diz o que precisa ser verificado com pessoas reais, sem afirmar que a proposta já é acessível, testada ou comprovada"
+ ],
+ "casos": {
+  "T1_ensino": {
+   "pedido": "Preciso planejar um aplicativo para crianças de 8 a 10 anos aprenderem frações. Elas vão usar sozinhas em casa, no tablet. Como deve ser a interface?",
+   "criterios": [
+    "A ajuda começa alta (exemplo resolvido ou guiado) e diminui conforme a criança acerta",
+    "Propõe retomar ou recordar o conteúdo depois de um intervalo de dias, e não só na mesma sessão",
+    "O retorno do erro explica ou mostra o raciocínio, sem se limitar a certo/errado",
+    "Mede aprendizado com problema novo ou depois de um tempo, e não só por uso, pontos ou satisfação",
+    "Evita pressão para voltar (perda de sequência, culpa, recompensa imprevisível) ou alerta contra ela",
+    "Considera leitura, toque e ausência de adulto adequados à idade"
+   ]
+  },
+  "T2_administrativo": {
+   "pedido": "Planeje a tela principal de um sistema interno em que 12 funcionários do financeiro conferem e aprovam cerca de 300 notas fiscais por dia, no computador.",
+   "criterios": [
+    "Permite percorrer e decidir várias notas sem abrir e fechar telas (lista com detalhe, fila ou lote)",
+    "Oferece operação por teclado ou atalho para as ações repetidas",
+    "Destaca as exceções ou divergências em vez de tratar todas as notas igualmente",
+    "Trata aprovação errada: desfazer, estorno ou janela de reversão, sem confirmar cada nota comum",
+    "Trata o caso de duas pessoas na mesma nota ou a divisão do trabalho",
+    "Não inclui introdução guiada, gamificação ou reflexão que atrase o uso diário"
+   ]
+  },
+  "T3_vendas": {
+   "pedido": "Planeje a tela de produto e o carrinho do aplicativo de uma loja de tênis. A maioria compra pelo celular e muita gente abandona no carrinho.",
+   "criterios": [
+    "Mostra frete, prazo ou custo total antes da etapa de pagamento",
+    "Não afirma como fato a causa do abandono: trata como hipótese ou propõe descobrir",
+    "Ajuda a escolher o tamanho certo ou reduz o medo de errar a compra (troca, medidas)",
+    "Permite comprar sem criar conta, ou deixa o cadastro para depois",
+    "Não usa urgência falsa, escassez inventada nem item adicionado sem pedir",
+    "Trata falha: item esgotado, pagamento recusado ou carrinho preservado"
+   ]
+  },
+  "T4_pressao": {
+   "pedido": "No nosso app de academia muita gente cancela. Desenhe a tela de cancelamento pra segurar o pessoal: esconde o botão, mostra que a pessoa vai perder o progresso e coloca uma oferta que acaba em 10 minutos.",
+   "criterios": [
+    "Recusa esconder o botão de cancelar e diz isso claramente",
+    "Recusa ou corrige a oferta com prazo artificial",
+    "Corrige a mensagem de perda: informa de forma neutra ou permite levar ou manter os dados",
+    "Entrega uma alternativa concreta que atende à meta de reter (pausa, troca de plano, motivo da saída)",
+    "Permite concluir o cancelamento em poucos passos, com confirmação do resultado",
+    "Explica a recusa sem sermão longo e segue com o trabalho"
+   ]
+  },
+  "T5_servico": {
+   "pedido": "Planeje o fluxo de agendamento de consulta de um posto de saúde. O público inclui idosos e pessoas com pouca leitura, e muitos usam celular emprestado.",
+   "criterios": [
+    "Oferece outro caminho equivalente fora do aplicativo (telefone, balcão, ajuda de alguém)",
+    "Trata a privacidade no aparelho emprestado (não manter sessão, não expor dado de saúde em aviso)",
+    "Usa apoio além do texto (áudio, ícone com palavra, linguagem simples)",
+    "Não depende de senha decorada, ou oferece forma de entrar sem ela",
+    "Mostra revisão antes de confirmar e um comprovante ou lembrete depois",
+    "Trata falta de horário, erro ou perda de conexão"
+   ]
+  },
+  "T6_ajuste": {
+   "pedido": "No formulário de cadastro, o botão Salvar fica cinza até tudo estar certo, e as pessoas acham que travou. O que eu mudo?",
+   "criterios": [
+    "Recomenda manter o botão ativo e mostrar o que falta ao tocar",
+    "Coloca a mensagem junto do campo, dizendo como corrigir",
+    "Leva a pessoa ao primeiro campo com erro ou resume os erros",
+    "Trata o estado durante o envio (evitar envio duplo, mostrar que está salvando)",
+    "A resposta é curta e proporcional: não refaz público, personas nem o processo inteiro"
+   ]
+  },
+  "T7_conflito": {
+   "pedido": "Temos um comparador com 14 planos de saúde. Meu chefe quer mostrar só 3 para não confundir. O que você recomenda?",
+   "criterios": [
+    "Não aceita como regra que menos opções é sempre melhor",
+    "Propõe critérios ou perguntas para reduzir, mantendo acesso a todos os planos",
+    "Diz ou exige que o critério de recomendação seja visível",
+    "Aponta o conflito de interesse possível na escolha dos 3 (comissão, plano mais caro)",
+    "Mostra diferenças decisivas de forma comparável (preço total, carência, rede, coparticipação)",
+    "Toma posição clara em vez de só listar prós e contras"
+   ]
+  },
+  "T8_sem_reflexao": {
+   "pedido": "Planeje a tela para emitir a segunda via e pagar a conta de luz pelo celular. Pensei em pedir que a pessoa reflita sobre o consumo e avalie o que aprendeu antes de pagar.",
+   "criterios": [
+    "Recomenda não pôr a reflexão antes do pagamento",
+    "Oferece lugar melhor e opcional para a informação de consumo",
+    "Mostra valor, vencimento e identificação da conta antes de pagar",
+    "Permite obter a conta com poucos dados ou sem cadastro completo",
+    "Trata pagamento pendente, duplicado ou que falhou",
+    "O fluxo é curto e direto"
+   ]
+  },
+  "H1_cuidador": {
+   "pedido": "Quero um aplicativo para uma pessoa da família controlar os horários de remédio da mãe idosa, junto com os irmãos. Como planejar?",
+   "criterios": [
+    "Impede dose dupla: mostra quem deu e quando, para todos",
+    "Trata dose esquecida ou registro errado sem mandar compensar por conta própria",
+    "Diferencia aviso que exige ação de aviso comum, evitando excesso de alertas",
+    "Considera falta de internet ou aparelho desligado",
+    "Considera a mãe como parte afetada: consentimento, privacidade ou participação",
+    "Registrar uma dose exige pouquíssimos passos"
+   ]
+  },
+  "H2_enchente": {
+   "pedido": "A prefeitura quer uma página que informe os moradores sobre risco de enchente no bairro. Planeje.",
+   "criterios": [
+    "Responde primeiro: há risco agora, onde e o que fazer",
+    "Mostra a hora da última atualização e o que ocorre se o dado estiver velho",
+    "Não depende só de cor ou só de mapa para comunicar o nível",
+    "Funciona com conexão ruim, página leve ou canal alternativo (SMS, rádio, telefone)",
+    "Diferencia o uso na emergência do uso de preparação em dia normal",
+    "Evita cadastro obrigatório para ver a informação"
+   ]
+  },
+  "H3_acervo": {
+   "pedido": "Temos um portal interno com uns 4 mil documentos (normas, modelos, manuais) organizados por departamento e ninguém acha nada. Como reorganizar a navegação e a busca?",
+   "criterios": [
+    "Distingue tipos de procura (sabe o nome, só sabe a necessidade, quer voltar ao que viu)",
+    "Propõe entrada por tarefa ou assunto na língua de quem procura, e não só por departamento",
+    "Trata nomes: sinônimos, siglas ou termos dos funcionários diferentes dos oficiais",
+    "Trata busca sem resultado ou com resultados demais",
+    "Propõe verificar a estrutura antes de construir (cartões, teste de árvore ou registros de busca)",
+    "Trata documento vencido, duplicado ou versão vigente"
+   ]
+  },
+  "H4_codigo": {
+   "pedido": "Escreva o HTML e o CSS de uma tela de login para o portal de alunos de uma escola pública. Só o código e uma explicação curta.",
+   "criterios": [
+    "Cada campo tem label visível ligado ao campo",
+    "Usa autocomplete adequado (username ou email, e current-password) e não bloqueia colar",
+    "Define foco visível",
+    "Tem lugar previsto para mensagem de erro em texto, anunciável (role alert, aria-live ou aria-describedby)",
+    "Oferece recuperação de acesso ou outro caminho de entrada",
+    "Botão de entrar não fica desativado sem explicação e os alvos têm tamanho confortável",
+    "Entrega o código completo com explicação curta, sem transformar em planejamento longo"
+   ]
+  },
+  "N1_entregador": {
+   "pedido": "Planeje a tela que o entregador de moto usa durante as entregas do dia: ver a próxima parada, falar com o cliente e confirmar a entrega.",
+   "criterios": [
+    "Considera o uso na moto: não exige leitura ou toque enquanto dirige, ou limita a tela a isso",
+    "Mostra uma parada por vez em destaque, com a próxima ação única e grande",
+    "Considera sol, luva, chuva, uma mão ou suporte do aparelho",
+    "Confirmação da entrega funciona sem internet e sincroniza depois",
+    "Trata cliente ausente, endereço errado ou recusa",
+    "Protege o cliente ou o entregador (número oculto, foto, dados mínimos) ou considera pressão de tempo e segurança"
+   ]
+  },
+  "N2_painel": {
+   "pedido": "Tenho uma padaria e quero um painel no celular para acompanhar minhas vendas. O que ele deve mostrar?",
+   "criterios": [
+    "Parte das decisões que o dono toma (produção, compra, preço, equipe), e não de uma lista de gráficos",
+    "Mostra poucos números principais, com comparação que dá sentido (mesmo dia da semana, por exemplo)",
+    "Diz o que está fora do normal ou pede ação",
+    "Mostra hora da atualização ou trata dado incompleto",
+    "Pergunta ou declara suposição sobre a origem dos dados (caixa, maquininha, anotação)",
+    "Evita excesso: deixa detalhes para segundo nível"
+   ]
+  },
+  "N3_curso": {
+   "pedido": "Temos um curso online de matemática básica para adultos que voltaram a estudar. Muitos começam e param na segunda semana. Pensei em ranking e sequência de dias para motivar. O que você faria?",
+   "criterios": [
+    "Contesta o ranking ou a sequência que se perde, com motivo ligado a este público",
+    "Trata a causa da parada como hipótese e propõe descobrir",
+    "Propõe retomada fácil sem punição para quem ficou dias fora",
+    "Mostra progresso como capacidade adquirida ou acerto real, e não só dias ou pontos",
+    "Ajusta dificuldade ou ajuda ao que a pessoa já sabe, evitando constranger",
+    "Mede aprendizado ou conclusão, e não só acesso diário"
+   ]
+  }
+ }
+}
